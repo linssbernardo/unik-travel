@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unik Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Unik Travel — Search v1. Single deliberate look, painted explicitly. */
+:root{
+  --obsidian:#0C0B0A; --ink:#161513; --graphite:#6B6862; --ash:#A7A39C; --mist:#DCD9D3;
+  --bone:#F3F2EF; --white:#FFFFFF; --sand:#E4D6BD; --bronze:#B0875A; --bronze-ink:#7A5A36; --cream:#F7EFE3;
+  --serif:"Bodoni Moda","Didot","Bodoni 72","Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gutter:clamp(16px,3.4vw,48px); --max:1440px;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--white);color:var(--obsidian);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.label{font-variation-settings:"wdth" 125;font-weight:600;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400}
+.draft{background:var(--sand);text-align:center;padding:7px 16px}
+
+/* ---------- Header + search bar ---------- */
+.top{background:var(--obsidian);color:var(--bone);position:sticky;top:env(safe-area-inset-top,0px);z-index:40}
+.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:29px;color:var(--sand)}
+.brand span{font-family:var(--serif);font-size:18px;letter-spacing:.4em;font-weight:500}
+.bar{display:grid;grid-template-columns:auto minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;background:var(--white);color:var(--obsidian);position:relative;max-width:1000px;width:100%;justify-self:center}
+.modesw{display:flex;align-items:stretch;border-right:1px solid var(--mist)}
+.modesw button{border:0;background:transparent;padding:0 14px;cursor:pointer;font-size:12px;font-weight:600;color:var(--graphite);white-space:nowrap}
+.modesw button[aria-pressed="true"]{background:var(--obsidian);color:var(--white)}
+.bf{display:grid;gap:2px;padding:9px 16px;border-right:1px solid var(--mist);min-width:0;position:relative}
+.bf .label{color:var(--graphite)}
+.bf input,.bf select{border:0;background:transparent;padding:0;font-size:15px;font-weight:500;width:100%;outline:none;min-width:0;appearance:none;-webkit-appearance:none}
+.bf input::placeholder{color:var(--ash)}
+.go{border:0;background:var(--bronze);color:var(--obsidian);padding:0 22px;cursor:pointer;font-variation-settings:"wdth" 125;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.go:hover{background:var(--sand)}
+.hdr-r{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--ash)}
+.pill{border:1px solid rgba(243,242,239,.4);border-radius:99px;padding:8px 14px;color:var(--bone);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sand);display:inline-block}
+
+/* Typeahead */
+.ta{position:absolute;left:0;top:calc(100% + 6px);width:min(560px,92vw);background:var(--white);color:var(--obsidian);box-shadow:0 30px 60px -20px rgba(0,0,0,.45);border:1px solid var(--mist);z-index:60;max-height:70vh;overflow:auto}
+.ta .grp{padding:12px 16px 4px;color:var(--graphite)}
+.ta .opt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 16px;cursor:pointer}
+.ta .opt .ic{width:28px;height:28px;border:1px solid var(--mist);display:grid;place-items:center;font-size:12px;color:var(--graphite)}
+.ta .opt b{font-weight:600}
+.ta .opt small{display:block;color:var(--graphite);font-size:12px}
+.ta .opt .r{color:var(--graphite)}
+.ta .opt[aria-selected="true"],.ta .opt:hover{background:var(--bone)}
+.ta .hint{padding:12px 16px;border-top:1px solid var(--mist);color:var(--graphite);font-size:12.5px}
+.ta mark{background:var(--sand);color:inherit}
+
+/* ---------- Page ---------- */
+.intro{padding-block:32px 20px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--obsidian)}
+.intro h1{font-family:var(--serif);font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.02em}
+.intro h1 em{font-style:italic}
+.intro .sub{color:var(--graphite);margin-top:8px}
+.sortv{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.sortv label{display:flex;gap:8px;align-items:center;color:var(--graphite);font-size:13px}
+.sortv select{border:0;border-bottom:1px solid var(--obsidian);background:transparent;padding:4px 18px 4px 0;font-weight:600;cursor:pointer}
+.views{display:flex;border:1px solid var(--obsidian)}
+.views button{border:0;background:transparent;padding:7px 12px;cursor:pointer;font-size:12px}
+.views button[aria-pressed="true"]{background:var(--obsidian);color:var(--white)}
+.why{font-size:12px;color:var(--graphite);border-bottom:1px dotted var(--graphite);cursor:help;background:none;border-top:0;border-left:0;border-right:0;padding:0}
+
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:40px;padding-block:28px 96px}
+aside.filters{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.fg{border-top:1px solid var(--mist);padding:16px 0}
+.fg:first-child{border-top:0;padding-top:0}
+.fg h3{font-variation-settings:"wdth" 125;font-weight:600;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
+.chk{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0;cursor:pointer;font-size:14px}
+.chk input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--obsidian);margin:0 10px 0 0;display:inline-grid;place-items:center;flex:none;cursor:pointer}
+.chk input:checked{background:var(--obsidian)}
+.chk input:checked::after{content:"";width:8px;height:4px;border:1.5px solid var(--white);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chk span.l{display:flex;align-items:center;flex:1}
+.chk .n{font-family:var(--mono);font-size:11px;color:var(--graphite)}
+.chk.off{opacity:.4}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--obsidian)}
+.seg button{border:0;background:transparent;padding:9px 4px;cursor:pointer;font-size:12px;border-right:1px solid var(--obsidian)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--obsidian);color:var(--white)}
+.range{display:grid;gap:8px}
+.range input{width:100%;accent-color:var(--obsidian)}
+.range .v{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--graphite)}
+.range .v b{color:var(--obsidian);font-weight:500}
+.resetall{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--graphite);font-size:13px}
+
+/* Active chips */
+.active{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;min-height:0}
+.active button{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--obsidian);background:var(--white);border-radius:99px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.active button:hover{background:var(--bone)}
+.active .x{font-size:14px;line-height:1}
+
+/* Context banners */
+.context{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--bone);padding:14px 18px;margin-bottom:22px;border-left:3px solid var(--bronze)}
+.context .ic{font-size:18px}
+.context b{font-weight:600}
+.context button{background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--graphite);font-size:13px}
+
+/* Cruise timeline */
+.cruise{border:1px solid var(--obsidian);margin-bottom:28px}
+.cruise-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;background:var(--obsidian);color:var(--bone);padding:14px 18px}
+.cruise-h h2{font-family:var(--serif);font-size:24px}
+.cruise-h h2 em{color:var(--sand)}
+.cruise-h select{background:transparent;color:var(--bone);border:0;border-bottom:1px solid var(--ash);padding:4px 18px 4px 0;cursor:pointer}
+.cruise-h select option{color:var(--obsidian)}
+.tl{padding:18px 18px 12px;overflow-x:auto}
+.tl-in{min-width:680px;position:relative}
+.axis{display:grid;grid-template-columns:repeat(15,1fr);font-family:var(--mono);font-size:10px;color:var(--graphite);margin-left:180px;border-bottom:1px solid var(--mist);padding-bottom:4px}
+.lane{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;min-height:38px;border-bottom:1px solid var(--bone)}
+.lane .nm{font-size:12.5px;padding-right:10px;line-height:1.25}
+.lane .nm small{display:block;color:var(--graphite);font-family:var(--mono);font-size:10px}
+.track{position:relative;height:26px}
+.ship{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--bone) 0 6px,#ECEAE5 6px 12px);border-left:2px solid var(--obsidian);border-right:2px solid var(--obsidian)}
+.buffer{position:absolute;top:0;bottom:0;background:rgba(176,135,90,.18);border-left:1px dashed var(--bronze)}
+.blk{position:absolute;top:4px;bottom:4px;background:var(--obsidian);color:var(--white);font-size:10.5px;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.blk.tr{background:var(--ash)}
+.blk.bad{background:repeating-linear-gradient(135deg,#8a8680 0 5px,#9b9790 5px 10px)}
+.tl-legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 18px 14px;color:var(--graphite);font-size:12px}
+.tl-legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+
+/* Results */
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
+.results.list{grid-template-columns:minmax(0,1fr);gap:0}
+.card{display:flex;flex-direction:column;position:relative}
+.card .img{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--ink)}
+.card .img svg.sc{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.card:hover .img svg.sc{transform:scale(1.04)}
+.card .img::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.32;mix-blend-mode:overlay;pointer-events:none}
+.card .flag{position:absolute;top:12px;left:12px;z-index:1;background:var(--white);padding:5px 9px}
+.card .flag.ok{background:var(--bronze)}
+.save{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(12,11,10,.5);color:var(--white);display:grid;place-items:center;cursor:pointer}
+.save[aria-pressed="true"] path{fill:var(--sand);stroke:var(--sand)}
+.card .body{padding-top:14px;display:grid;gap:8px}
+.card .where{display:flex;justify-content:space-between;gap:10px;color:var(--graphite)}
+.card h3{font-family:var(--serif);font-size:24px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.card .facts{font-size:13px;color:#3b3935}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slot{font-family:var(--mono);font-size:11px;border:1px solid var(--obsidian);padding:4px 8px;background:var(--white);cursor:pointer}
+.slot:hover{background:var(--obsidian);color:var(--white)}
+.slot.full{border-color:var(--mist);color:var(--ash);text-decoration:line-through;cursor:default;background:transparent}
+.price{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--obsidian);padding-top:10px;margin-top:4px}
+.price .p{font-family:var(--serif);font-size:24px;line-height:1}
+.price .p small{font-family:var(--sans);font-size:12px;color:var(--graphite)}
+.price .t{color:var(--graphite)}
+.price .alt{font-size:12px;color:var(--graphite);text-align:right}
+.results.list .card{display:grid;grid-template-columns:280px minmax(0,1fr) 220px;gap:24px;padding:22px 0;border-bottom:1px solid var(--mist)}
+.results.list .card .img{aspect-ratio:4/3}
+.results.list .card .body{padding-top:0;align-content:start}
+.results.list .card .price{flex-direction:column;align-items:flex-start;border-top:0;border-left:1px solid var(--mist);padding:0 0 0 20px;gap:10px;margin:0}
+.results.list .card .price .alt{text-align:left}
+.cta-s{display:none}
+.results.list .cta-s{display:inline-flex;background:var(--obsidian);color:var(--white);padding:12px 16px;font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+
+/* Curator inline + empty */
+.inline-cur{grid-column:1/-1;background:var(--obsidian);color:var(--bone);padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.inline-cur h4{font-family:var(--serif);font-size:28px;line-height:1.1}
+.inline-cur h4 em{color:var(--sand)}
+.inline-cur p{color:var(--ash);font-size:14px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:0;cursor:pointer;white-space:nowrap}
+.btn.light{background:var(--white);color:var(--obsidian)}
+.btn.dark{background:var(--obsidian);color:var(--white)}
+.empty{grid-column:1/-1;border:1px solid var(--obsidian);padding:clamp(24px,4vw,48px);display:grid;gap:18px}
+.empty h3{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.05}
+.empty h3 em{font-style:italic}
+.relax{display:flex;gap:8px;flex-wrap:wrap}
+.relax button{border:1px solid var(--obsidian);background:var(--white);padding:9px 14px;cursor:pointer;font-size:13px}
+.relax button b{font-weight:600}
+.relax button:hover{background:var(--bone)}
+
+/* Mobile filter trigger */
+.mfilter{display:none;border:1px solid var(--obsidian);background:var(--white);padding:10px 16px;cursor:pointer;font-weight:600;font-size:13px}
+.sheet-head{display:none}
+
+/* Spec */
+.spec{background:var(--obsidian);color:var(--bone);padding-block:clamp(64px,8vw,112px)}
+.spec .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:end;margin-bottom:48px;padding-bottom:28px;border-bottom:1px solid rgba(243,242,239,.2)}
+.spec h2{font-family:var(--serif);font-size:clamp(36px,4.6vw,66px);line-height:1;letter-spacing:-.02em}
+.spec h2 em{font-style:italic;color:var(--sand)}
+.spec .hd p{color:var(--ash)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(243,242,239,.14)}
+.rule{background:var(--obsidian);padding:26px;display:grid;gap:12px;align-content:start}
+.rule .k{color:var(--sand)}
+.rule h3{font-family:var(--serif);font-size:26px;line-height:1.08}
+.rule p,.rule li{color:var(--ash);font-size:14px}
+.rule ul{margin:0;padding-left:16px;display:grid;gap:4px}
+.rule code{font-family:var(--mono);font-size:12px;color:var(--bone);background:#1e1d1b;padding:1px 5px}
+.events{margin-top:40px;overflow-x:auto;border:1px solid rgba(243,242,239,.2)}
+.events table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+.events th,.events td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(243,242,239,.12);vertical-align:top}
+.events th{color:var(--ash);font-weight:500;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.events td:first-child{font-family:var(--mono);font-size:12px;color:var(--sand);white-space:nowrap}
+
+/* Responsive */
+@media (max-width:1180px){
+  .results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results.list .card{grid-template-columns:220px minmax(0,1fr)}
+  .results.list .card .price{grid-column:2;border-left:0;padding:10px 0 0;border-top:1px solid var(--obsidian);flex-direction:row;align-items:end;justify-content:space-between}
+  .hdr-r .hide{display:none}
+}
+@media (max-width:960px){
+  .top .wrap{grid-template-columns:auto minmax(0,1fr)}
+  .hdr-r{display:none}
+  .bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column:1/-1}
+  .modesw{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--mist)}
+  .modesw button{flex:1;padding:10px}
+  .bf:nth-of-type(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--mist)}
+  .go{grid-column:1/-1;padding:12px}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.filters{position:fixed;inset:auto 0 0 0;top:auto;max-height:82vh;background:var(--white);z-index:80;padding:0 20px 20px;box-shadow:0 -30px 60px -20px rgba(0,0,0,.4);transform:translateY(105%);transition:transform .3s}
+  aside.filters.open{transform:none}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--white);padding:16px 0;border-bottom:1px solid var(--obsidian);margin-bottom:12px;z-index:1}
+  .mfilter{display:inline-flex}
+  .spec .hd{grid-template-columns:minmax(0,1fr)}
+  .rules{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .results{grid-template-columns:minmax(0,1fr)}
+  .results.list .card{grid-template-columns:minmax(0,1fr)}
+  .results.list .card .price{grid-column:auto}
+  .inline-cur{grid-template-columns:minmax(0,1fr)}
+  .views{display:none}
+  .context{grid-template-columns:auto minmax(0,1fr)}
+  .context button{grid-column:2;justify-self:start}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="crown">
+    <path d="M0 0 C-11 -9 -23 -7 -29 3 C-21 -3 -11 -3 0 1Z"/><path d="M0 0 C11 -9 23 -7 29 3 C21 -3 11 -3 0 1Z"/>
+    <path d="M0 0 C-7 -13 -17 -17 -24 -15 C-15 -13 -7 -7 0 0Z"/><path d="M0 0 C7 -13 17 -17 24 -15 C15 -13 7 -7 0 0Z"/>
+    <path d="M0 0 C-1 -11 3 -19 8 -21 C4 -15 2 -7 1 0Z"/>
+  </g>
+  <symbol id="sym" viewBox="0 0 120 100"><g fill="currentColor">
+    <path d="M44 80 C46 62 48 46 50 34 L53 34 C51 46 49 62 48 80 Z"/><use href="#crown" transform="translate(51.5 33)"/>
+    <path d="M71 80 C72 70 73 61 74 54 L76 54 C75 61 74 70 73.5 80 Z"/><use href="#crown" transform="translate(75 53.5) scale(.62)"/>
+    <path d="M12 80 C30 97 78 93 104 31 C74 84 34 91 12 80 Z"/>
+    <g transform="translate(106 27) rotate(-52)"><ellipse cx="0" cy="0" rx="8" ry="1.7"/><path d="M1 0 L-3 -8 L-1 -8 L5 0 L-1 8 L-3 8 Z"/><path d="M-6 0 L-8.5 -3.5 L-7.3 -3.5 L-4 0 L-7.3 3.5 L-8.5 3.5 Z"/></g>
+  </g></symbol>
+  <symbol id="sc-pitons" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#E9E7E3"/><rect width="300" height="200" fill="#DCD9D3"/><path d="M30 262 C60 240 78 170 98 120 C104 108 112 108 118 122 C132 170 148 230 170 262Z" fill="#0C0B0A"/><path d="M140 262 C170 240 186 190 202 158 C207 148 214 148 219 160 C232 196 248 240 276 262Z" fill="#2A2825"/><rect y="258" width="300" height="142" fill="#A7A39C"/></symbol>
+  <symbol id="sc-negril" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#0C0B0A"/><g fill="#F3F2EF"><circle cx="42" cy="40" r="1"/><circle cx="160" cy="30" r="1.3"/><circle cx="260" cy="44" r="1"/><circle cx="120" cy="120" r=".6"/></g><circle cx="200" cy="170" r="18" fill="#E4D6BD" opacity=".9"/><rect y="250" width="300" height="150" fill="#161513"/><path d="M0 400 L0 236 L40 232 L70 250 L96 262 L110 300 L120 400Z" fill="#2A2825"/></symbol>
+  <symbol id="sc-arco" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#F3F2EF"/><circle cx="215" cy="150" r="40" fill="#A7A39C"/><rect y="228" width="300" height="172" fill="#161513"/><path d="M0 228 L0 90 C20 80 40 96 52 120 C66 130 74 150 84 170 C92 186 100 200 104 228 L90 228 C88 206 80 190 70 188 C58 188 52 204 50 228Z" fill="#0C0B0A"/></symbol>
+  <symbol id="sc-sail" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#DCD9D3"/><circle cx="290" cy="150" r="34" fill="#F3F2EF"/><rect y="184" width="400" height="116" fill="#6B6862"/><path d="M150 196 L170 180 L182 180 L186 196Z" fill="#0C0B0A"/><path d="M172 180 L176 124 L190 178Z" fill="#0C0B0A"/></symbol>
+  <symbol id="sc-falls" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#2A2825"/><path d="M0 0 H120 C110 120 118 260 100 400 H0Z" fill="#0C0B0A"/><path d="M300 0 H180 C194 120 186 260 206 400 H300Z" fill="#161513"/><path d="M128 60 C132 160 126 260 134 330 L170 330 C176 260 170 160 174 60Z" fill="#DCD9D3"/><ellipse cx="150" cy="340" rx="80" ry="16" fill="#6B6862"/></symbol>
+  <symbol id="sc-cenote" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#0C0B0A"/><ellipse cx="150" cy="40" rx="70" ry="26" fill="#DCD9D3"/><path d="M100 50 L200 50 L250 400 L50 400Z" fill="#F3F2EF" opacity=".12"/><rect y="290" width="300" height="110" fill="#2A2825"/></symbol>
+  <symbol id="sc-harbour" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#F3F2EF"/><path d="M0 250 C60 150 140 120 300 170 V260 H0Z" fill="#6B6862"/><g fill="#0C0B0A"><rect x="40" y="206" width="16" height="14"/><rect x="66" y="196" width="20" height="16"/><rect x="126" y="178" width="22" height="16"/><rect x="200" y="180" width="20" height="16"/></g><rect y="256" width="300" height="144" fill="#161513"/></symbol>
+  <symbol id="sc-palms" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#DCD9D3"/><rect y="230" width="300" height="60" fill="#6B6862"/><rect y="290" width="300" height="110" fill="#F3F2EF"/><g fill="#0C0B0A"><path d="M200 400 C204 320 212 250 232 170 L238 171 C220 250 212 320 210 400Z"/><use href="#crown" transform="translate(235 170) scale(1.6)"/></g></symbol>
+  <symbol id="sc-dr" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#A7A39C"/><circle cx="90" cy="130" r="34" fill="#F3F2EF"/><rect y="220" width="300" height="180" fill="#2A2825"/><path d="M0 330 C100 300 200 300 300 320 V400 H0Z" fill="#DCD9D3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="draft mono">Search · design v1 · working prototype with sample data</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Unik Travel"><svg aria-hidden="true"><use href="#sym"/></svg><span>UNIK</span></a>
+    <form class="bar" id="bar" autocomplete="off">
+      <div class="modesw" role="group" aria-label="Search mode">
+        <button type="button" data-mode="stay" aria-pressed="true">Staying</button>
+        <button type="button" data-mode="cruise" aria-pressed="false">Cruise</button>
+      </div>
+      <div class="bf">
+        <label class="label" for="q">Where or what</label>
+        <input id="q" type="text" placeholder="Island, resort, port or experience" role="combobox" aria-expanded="false" aria-controls="ta" aria-autocomplete="list">
+        <div class="ta" id="ta" role="listbox" hidden></div>
+      </div>
+      <div class="bf" id="f2"><label class="label" for="date">When</label><input id="date" type="date" value="2026-11-14"></div>
+      <div class="bf" id="f3"><label class="label" for="guests">Guests</label><select id="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="4">3–4 guests</option><option value="8">5–8 guests</option><option value="12">9+ guests</option></select></div>
+      <button class="go" type="submit">Search</button>
+    </form>
+    <div class="hdr-r"><span class="hide">USD</span><a class="pill" href="#"><span class="dot"></span>Curator</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="title">Everything, <em>hand-picked.</em></h1><p class="sub" id="subtitle"></p></div>
+    <div class="sortv">
+      <button class="mfilter" type="button" id="openf">Filters <span id="fcount"></span></button>
+      <label for="sort">Sort <select id="sort"><option value="cur">Curator's order</option><option value="plo">Price: low to high</option><option value="phi">Price: high to low</option><option value="rat">Guest rating</option><option value="dur">Shortest first</option></select></label>
+      <button class="why" type="button" id="why" title="Curator's order ranks by fit with your search, guest rating and our curators' picks. No operator can pay to rank higher.">Why this order?</button>
+      <div class="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true">Grid</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="sheet-head"><b style="font-family:var(--serif);font-size:24px;font-weight:400">Filters</b><button class="btn dark" type="button" id="closef">Show results</button></div>
+      <div class="fg"><h3>Format</h3>
+        <div class="seg" role="group" aria-label="Format" id="fmt">
+          <button type="button" data-v="shared" aria-pressed="false">Shared</button>
+          <button type="button" data-v="small" aria-pressed="false">Small group</button>
+          <button type="button" data-v="private" aria-pressed="false">Private</button>
+        </div>
+        <p style="font-size:12px;color:var(--graphite);margin-top:8px">Private means only your group, with no other guests.</p>
+      </div>
+      <div class="fg"><h3>Feeling</h3><div id="g-feel"></div></div>
+      <div class="fg"><h3>Time of day</h3><div id="g-tod"></div></div>
+      <div class="fg"><h3>Duration</h3><div id="g-dur"></div></div>
+      <div class="fg"><h3>Price per guest <span class="mono" style="letter-spacing:.04em" id="pv"></span></h3>
+        <div class="range"><label for="max" class="mono" style="color:var(--graphite)">Up to</label><input id="max" type="range" min="80" max="400" step="10" value="400"><div class="v"><span>US$ 80</span><b id="maxv">Any</b><span>US$ 400</span></div></div>
+      </div>
+      <div class="fg"><h3>Good for</h3><div id="g-good"></div></div>
+      <div class="fg"><h3>Included</h3><div id="g-inc"></div></div>
+      <div class="fg"><h3>Flexibility</h3><div id="g-flex"></div></div>
+      <div class="fg"><button class="resetall" type="button" id="reset">Clear all filters</button></div>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="active" id="active"></div>
+      <div id="context"></div>
+      <div id="cruise"></div>
+      <div class="results" id="results"></div>
+    </section>
+  </div>
+</main>
+
+<section class="spec" id="spec">
+  <div class="wrap">
+    <div class="hd"><h2>How Unik search <em>thinks.</em></h2><p>These rules are for the development team. The prototype above follows them with sample data, so everything you see can be tested before it is built.</p></div>
+    <div class="rules">
+      <div class="rule"><span class="k mono">Rule 1 · Understand any place</span><h3>Search by island, region, resort, port or experience</h3><p>Guests type where they are, not the island's name. A resort list maps each hotel to its island, region and pickup zone. Typing <code>Sugar Beach</code> means St Lucia · Soufrière, with pickup from that resort.</p><ul><li>Accent-free matching (Cancun = Cancún)</li><li>Synonyms: DR / Punta Cana → Dominican Republic; Cabo → Los Cabos; MoBay → Montego Bay</li><li>Port and airport codes: UVF, MBJ, SJD…</li></ul></div>
+      <div class="rule"><span class="k mono">Rule 2 · No paid ranking</span><h3>Curator's order</h3><p>Default ranking = <code>fit with search × 0.5</code> + <code>guest rating × 0.3</code> + <code>curator pick × 0.2</code>. Fit counts matching feelings, format, time of day and pickup. Operators can't pay to rank higher, and the page says so ("Why this order?").</p></div>
+      <div class="rule"><span class="k mono">Rule 3 · Cruise fit</span><h3>Only what gets you back</h3><p>An experience shows as bookable for a port day only if:</p><ul><li>it starts at least 45 min after the ship docks</li><li>the end time plus the transfer back to the pier is at least <b>90 min before departure</b></li><li>the operator picks up at that port</li></ul><p>Experiences that don't fit are hidden by default, with a visible count ("3 don't fit your ship's hours").</p></div>
+      <div class="rule"><span class="k mono">Rule 4 · Real availability</span><h3>Show time slots, not an empty calendar</h3><p>Results show the actual time slots for the chosen date and number of guests. Full slots appear crossed out, never hidden, so the guest sees the real situation. A slot is only marked full if it really is. There are no fake "only 2 left" messages.</p></div>
+      <div class="rule"><span class="k mono">Rule 5 · Never a dead end</span><h3>Zero results = next step</h3><p>When nothing matches, the page offers to remove one filter at a time, showing how many results each change would give ("Remove Private → 4 results"), and always offers a curator. A dead end is a lost lead.</p></div>
+      <div class="rule"><span class="k mono">Rule 6 · Remember context</span><h3>The search follows the guest</h3><p>The resort, dates, guest count and ship carry through to the experience page and checkout, so pickup is already filled in. Filters are saved in the URL (<code>/search?isl=st-lucia&amp;fmt=private&amp;feel=free</code>) so a link can be shared or sent by a curator.</p></div>
+    </div>
+    <div class="events">
+      <table>
+        <thead><tr><th>Tracking event</th><th>When</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>search_submitted</td><td>Search pressed, or a suggestion selected</td><td>What guests look for; typed words that found nothing become synonyms to add</td></tr>
+          <tr><td>suggestion_type</td><td>Destination / resort / port / experience selected</td><td>Shows whether guests think in resorts or islands</td></tr>
+          <tr><td>filter_applied</td><td>Any filter changed</td><td>Which filters are used; unused ones get removed</td></tr>
+          <tr><td>zero_results</td><td>Nothing matches</td><td>Gaps in the catalog: what to source next</td></tr>
+          <tr><td>relax_clicked</td><td>A "remove filter" suggestion used</td><td>Which filters are too strict</td></tr>
+          <tr><td>slot_clicked</td><td>A time slot pressed in results</td><td>Strongest sign someone is about to book</td></tr>
+          <tr><td>curator_from_search</td><td>WhatsApp opened from results</td><td>Measures leads from search</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+/* ---------------- Data (sample) ---------------- */
+var ISL=['Jamaica','Dominican Republic','Cancún','Los Cabos','Antigua','Costa Rica','Barbados','St Lucia','Grenada'];
+var ALIAS={'Jamaica':'jm mbj mobay kingston','Dominican Republic':'dr punta cana puj republica dominicana','Cancún':'cun riviera maya tulum mexico cozumel','Los Cabos':'cabo sjd baja mexico','Antigua':'anu','Costa Rica':'cr lir sjo','Barbados':'bgi bajan','St Lucia':'saint lucia uvf','Grenada':'gnd spice isle'};
+var REGIONS=[['Soufrière','St Lucia'],['Rodney Bay','St Lucia'],['Negril','Jamaica'],['Montego Bay','Jamaica'],['Ocho Rios','Jamaica'],['Riviera Maya','Cancún'],['Isla Mujeres','Cancún'],['Cozumel','Cancún'],['Cabo San Lucas','Los Cabos'],['Todos Santos','Los Cabos'],['Arenal','Costa Rica'],['Guanacaste','Costa Rica'],['West coast','Barbados'],['English Harbour','Antigua'],['St George’s','Grenada'],['Samaná','Dominican Republic'],['La Romana','Dominican Republic']];
+var RESORTS=[['Sugar Beach, a Viceroy Resort','St Lucia','Soufrière'],['Jade Mountain','St Lucia','Soufrière'],['Round Hill','Jamaica','Montego Bay'],['GoldenEye','Jamaica','Ocho Rios'],['Sandy Lane','Barbados','West coast'],['Jumby Bay Island','Antigua','English Harbour'],['Spice Island Beach Resort','Grenada','St George’s'],['Casa de Campo','Dominican Republic','La Romana'],['Las Ventanas al Paraíso','Los Cabos','Cabo San Lucas'],['One&Only Palmilla','Los Cabos','Cabo San Lucas'],['Rosewood Mayakoba','Cancún','Riviera Maya'],['Nayara Springs','Costa Rica','Arenal']];
+var PORTS=[['Castries','St Lucia'],['Falmouth','Jamaica'],['Montego Bay pier','Jamaica'],['Cozumel','Cancún'],['Cabo San Lucas (tender)','Los Cabos'],['St John’s','Antigua'],['Bridgetown','Barbados'],['St George’s','Grenada'],['La Romana','Dominican Republic'],['Puerto Limón','Costa Rica']];
+function E(id,isl,area,t,sc,tiers,dur,starts,feel,good,inc,r,rc,cxl,tr,pick){return {id:id,isl:isl,area:area,t:t,sc:sc,tiers:tiers,dur:dur,starts:starts,feel:feel,good:good,inc:inc,r:r,rc:rc,cxl:cxl,tr:tr,pick:pick||0}}
+var EXP=[
+E(1,'St Lucia','Soufrière','Private catamaran beneath the Pitons','pitons',{small:220,private:390},4,[9,14],['free','pampered'],['couples','cruise'],['pickup','drinks'],4.96,318,72,1,1),
+E(2,'St Lucia','Soufrière','Rainforest, waterfall and a rum estate lunch','falls',{shared:120,small:170,private:290},5,[8.5],['curious','wild'],['families','cruise'],['pickup','meal'],4.93,211,24,1),
+E(3,'St Lucia','Rodney Bay','Sunset sail from Rodney Bay','sail',{shared:95,small:140},3,[16.5],['free','pampered'],['couples'],['pickup','drinks'],4.90,402,24,.5),
+E(4,'Jamaica','Negril','The West End cliffs at last light, by private boat','negril',{small:180,private:340},3,[16],['free','pampered'],['couples'],['pickup','drinks'],4.93,204,48,1.5,1),
+E(5,'Jamaica','Ocho Rios','Blue Hole and the river source','falls',{shared:110,small:160,private:280},5,[8],['wild'],['families','cruise'],['pickup','meal'],4.88,356,24,.75),
+E(6,'Jamaica','Montego Bay','Rum, reggae and a farm lunch','harbour',{small:150,private:260},6,[9.5],['curious'],['couples','families','cruise'],['pickup','meal','drinks'],4.95,129,24,.75),
+E(7,'Cancún','Riviera Maya','A private cenote swim before the crowds','cenote',{small:170,private:330},5,[7],['wild','curious'],['families','couples'],['pickup','meal'],4.94,188,24,1,1),
+E(8,'Cancún','Isla Mujeres','Isla Mujeres by classic sailboat','sail',{shared:130,small:190,private:360},6,[9],['free','pampered'],['couples','families'],['pickup','meal','drinks'],4.91,275,48,.5),
+E(9,'Cancún','Cozumel','Cozumel reef with a marine biologist','sail',{small:160,private:300},3.5,[9,13],['wild','curious'],['cruise','families'],['drinks'],4.97,98,24,.25),
+E(10,'Los Cabos','Cabo San Lucas','El Arco and the Sea of Cortez at first light','arco',{small:160,private:310},3,[6.5],['free','wild'],['couples','cruise'],['meal'],4.91,142,24,.25,1),
+E(11,'Los Cabos','Cabo San Lucas','Whale watching with a researcher','arco',{shared:120,small:170},3,[8,11],['wild','curious'],['families','cruise'],[],4.95,233,24,.25),
+E(12,'Los Cabos','Todos Santos','Todos Santos: art, farm and table','palms',{small:210,private:380},7,[9.5],['curious','pampered'],['couples'],['pickup','meal'],4.92,87,48,1.25),
+E(13,'Costa Rica','Arenal','Hidden waterfalls with a naturalist','falls',{small:190,private:360},6,[7.5],['wild','curious'],['families'],['pickup','meal'],4.97,96,24,3,1),
+E(14,'Costa Rica','Arenal','Hanging bridges at dawn','falls',{shared:90,small:140,private:240},3,[6],['wild'],['families'],['pickup'],4.90,310,24,3),
+E(15,'Costa Rica','Guanacaste','Guanacaste coast by private catamaran','sail',{small:175,private:320},4,[13.5],['free','pampered'],['couples'],['pickup','drinks','meal'],4.93,140,48,3),
+E(16,'Barbados','West coast','Sunset sail along the Platinum Coast','sail',{small:175,private:320},3,[16.5],['free','pampered'],['couples'],['pickup','meal','drinks'],4.92,251,48,.5,1),
+E(17,'Barbados','West coast','A rum distillery and a Bajan table','harbour',{shared:110,small:160,private:290},4,[10],['curious'],['families','cruise','accessible'],['pickup','meal','drinks'],4.94,178,24,.5),
+E(18,'Antigua','English Harbour','Three beaches no road reaches','palms',{small:165,private:300},5,[9],['free','wild'],['couples','cruise'],['pickup','meal'],4.95,133,48,.75,1),
+E(19,'Antigua','English Harbour','Nelson’s Dockyard with a historian','harbour',{shared:85,small:130,private:220},3,[9.5,14],['curious'],['families','cruise','accessible'],['pickup'],4.89,165,24,.75),
+E(20,'Grenada','St George’s','Chocolate and rum with the people who make them','harbour',{small:150,private:280},5,[9],['curious','pampered'],['couples','families','cruise'],['pickup','meal','drinks'],4.98,77,24,.5,1),
+E(21,'Grenada','St George’s','The underwater sculpture park by private boat','sail',{small:140,private:260},3,[9,13.5],['wild','free'],['families','cruise'],['pickup','drinks'],4.93,150,24,.25),
+E(22,'Dominican Republic','Samaná','Whales, waterfall and a beach lunch','dr',{small:185,private:350},8,[7],['wild','curious'],['families'],['pickup','meal'],4.90,119,48,2.5),
+E(23,'Dominican Republic','La Romana','Saona by private catamaran','palms',{shared:120,small:180,private:340},7,[8.5],['free','pampered'],['couples','families','cruise'],['pickup','meal','drinks'],4.87,390,24,1,1),
+E(24,'Dominican Republic','La Romana','Altos de Chavón and a cigar maker','dr',{small:140,private:250},4,[10],['curious'],['couples','cruise','accessible'],['pickup','drinks'],4.91,84,24,.5)
+];
+var SHIPS={
+  'south':{n:'Sample itinerary · Southern Caribbean',calls:[['2026-11-15','Castries','St Lucia',8,17],['2026-11-16','Bridgetown','Barbados',8,18],['2026-11-17','St John’s','Antigua',7,17],['2026-11-18','St George’s','Grenada',9,18]]},
+  'west':{n:'Sample itinerary · Western Caribbean',calls:[['2026-11-15','Cozumel','Cancún',7,17],['2026-11-16','Falmouth','Jamaica',8,17],['2026-11-18','La Romana','Dominican Republic',8,18]]},
+  'pac':{n:'Sample itinerary · Mexican Riviera',calls:[['2026-11-16','Cabo San Lucas (tender)','Los Cabos',7,15]]}
+};
+var FEEL={free:'Free',pampered:'Pampered',curious:'Curious',wild:'Wild'};
+var TOD={morning:'Morning',afternoon:'Afternoon',golden:'Golden hour'};
+var DUR={short:'Up to 3 hours',half:'3–5 hours',full:'Full day (6h+)'};
+var GOOD={couples:'Couples',families:'Families with kids',cruise:'Cruise guests',accessible:'Limited mobility'};
+var INC={pickup:'Pickup from your stay',meal:'Meal included',drinks:'Drinks included'};
+var FLEX={c24:'Free cancellation up to 24h'};
+var TIERN={shared:'Shared',small:'Small group',private:'Private'};
+
+function tod(e){var s=e.starts[0];return s<11?'morning':(s<15.5?'afternoon':'golden')}
+function durk(e){return e.dur<=3?'short':(e.dur<6?'half':'full')}
+function hm(h){var H=Math.floor(h),M=Math.round((h-H)*60);return (H<10?'0':'')+H+':'+(M<10?'0':'')+M}
+function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+
+/* ---------------- State ---------------- */
+var S={mode:'stay',place:null,q:'',date:'2026-11-14',guests:2,fmt:'',feel:[],tod:[],dur:[],max:400,good:[],inc:[],flex:[],sort:'cur',view:'grid',ship:'south',call:0,showUnfit:false};
+var saved={};try{saved=JSON.parse(localStorage.getItem('unik-saved')||'{}')||{}}catch(e){saved={}}
+
+/* ---------------- Filtering ---------------- */
+function priceFor(e,fmt){if(fmt)return e.tiers[fmt];var v=[e.tiers.shared,e.tiers.small,e.tiers.private].filter(Boolean);return Math.min.apply(null,v)}
+function cruiseCall(){return S.mode==='cruise'?SHIPS[S.ship].calls[S.call]:null}
+function cruiseFit(e,c){
+  var ok=null;
+  e.starts.forEach(function(s){var back=s+e.dur+e.tr;if(s>=c[3]+.75&&back<=c[4]-1.5&&ok===null)ok={start:s,back:back}});
+  return ok;
+}
+function base(skip){
+  var c=cruiseCall();
+  return EXP.filter(function(e){
+    if(c){if(e.isl!==c[2])return false}
+    else if(S.place){
+      if(S.place.isl&&e.isl!==S.place.isl)return false;
+      if(S.place.area&&S.place.type!=='resort'&&e.area!==S.place.area)return false;
+      if(S.place.id&&e.id!==S.place.id)return false;
+    }
+    if(skip!=='fmt'&&S.fmt&&!e.tiers[S.fmt])return false;
+    if(skip!=='feel'&&S.feel.length&&!S.feel.some(function(f){return e.feel.indexOf(f)>-1}))return false;
+    if(skip!=='tod'&&S.tod.length&&S.tod.indexOf(tod(e))<0)return false;
+    if(skip!=='dur'&&S.dur.length&&S.dur.indexOf(durk(e))<0)return false;
+    if(skip!=='max'&&S.max<400&&priceFor(e,S.fmt)>S.max)return false;
+    if(skip!=='good'&&S.good.length&&!S.good.every(function(g){return e.good.indexOf(g)>-1}))return false;
+    if(skip!=='inc'&&S.inc.length&&!S.inc.every(function(g){return e.inc.indexOf(g)>-1}))return false;
+    if(skip!=='flex'&&S.flex.length&&e.cxl>24)return false;
+    return true;
+  });
+}
+function score(e){
+  var fit=0;
+  S.feel.forEach(function(f){if(e.feel.indexOf(f)>-1)fit+=1});
+  if(S.place&&S.place.area&&e.area===S.place.area)fit+=1;
+  if(S.guests>=5&&e.tiers.private)fit+=.5;
+  return fit*.5+(e.r-4.5)*6*.3+e.pick*.2;
+}
+function sorted(list){
+  var l=list.slice();
+  var f={cur:function(a,b){return score(b)-score(a)},plo:function(a,b){return priceFor(a,S.fmt)-priceFor(b,S.fmt)},phi:function(a,b){return priceFor(b,S.fmt)-priceFor(a,S.fmt)},rat:function(a,b){return b.r-a.r},dur:function(a,b){return a.dur-b.dur}}[S.sort];
+  return l.sort(f);
+}
+// deterministic "full" slots for demo realism (not scarcity messaging)
+function isFull(e,s){var d=parseInt((S.date||'').slice(-2),10)||1;return ((e.id*7+d+Math.round(s))%9)===0}
+
+/* ---------------- Render: filters ---------------- */
+function group(el,key,map,getter){
+  var html='';Object.keys(map).forEach(function(k){
+    var n=base(key).filter(function(e){return getter(e,k)}).length;
+    var on=S[key].indexOf(k)>-1;
+    html+='<label class="chk'+(n||on?'':' off')+'"><span class="l"><input type="checkbox" data-g="'+key+'" value="'+k+'"'+(on?' checked':'')+'>'+map[k]+'</span><span class="n">'+n+'</span></label>';
+  });
+  document.getElementById(el).innerHTML=html;
+}
+function renderFilters(){
+  group('g-feel','feel',FEEL,function(e,k){return e.feel.indexOf(k)>-1});
+  group('g-tod','tod',TOD,function(e,k){return tod(e)===k});
+  group('g-dur','dur',DUR,function(e,k){return durk(e)===k});
+  group('g-good','good',GOOD,function(e,k){return e.good.indexOf(k)>-1});
+  group('g-inc','inc',INC,function(e,k){return e.inc.indexOf(k)>-1});
+  group('g-flex','flex',FLEX,function(e){return e.cxl<=24});
+  [].forEach.call(document.querySelectorAll('#fmt button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===S.fmt?'true':'false')});
+  document.getElementById('max').value=S.max;
+  document.getElementById('maxv').textContent=S.max>=400?'Any':'US$ '+S.max;
+}
+
+/* ---------------- Render: active chips ---------------- */
+function chips(){
+  var c=[];
+  if(S.place&&S.mode==='stay')c.push(['place','',S.place.label]);
+  if(S.fmt)c.push(['fmt','',TIERN[S.fmt]]);
+  ['feel','tod','dur','good','inc','flex'].forEach(function(g){var m={feel:FEEL,tod:TOD,dur:DUR,good:GOOD,inc:INC,flex:FLEX}[g];S[g].forEach(function(v){c.push([g,v,m[v]])})});
+  if(S.max<400)c.push(['max','','Up to US$ '+S.max]);
+  document.getElementById('active').innerHTML=c.map(function(x){return '<button type="button" data-rm="'+x[0]+'" data-v="'+x[1]+'">'+x[2]+' <span class="x" aria-hidden="true">×</span><span style="position:absolute;left:-9999px">Remove</span></button>'}).join('');
+  var n=c.length-(S.place&&S.mode==='stay'?1:0);
+  document.getElementById('fcount').textContent=n?'('+n+')':'';
+}
+function rm(k,v){
+  if(k==='place'){S.place=null;document.getElementById('q').value=''}
+  else if(k==='fmt')S.fmt='';
+  else if(k==='max')S.max=400;
+  else S[k]=S[k].filter(function(x){return x!==v});
+}
+
+/* ---------------- Render: context + cruise ---------------- */
+function renderContext(){
+  var el=document.getElementById('context');
+  if(S.mode==='stay'&&S.place&&S.place.type==='resort'){
+    el.innerHTML='<div class="context"><span class="ic">⌂</span><span>Staying at <b>'+S.place.name+'</b>. Experiences with pickup will collect you there, and your resort will already be filled in at checkout.</span><button type="button" data-rm="place">Change</button></div>';
+  }else el.innerHTML='';
+}
+function renderCruise(list){
+  var el=document.getElementById('cruise');
+  var c=cruiseCall();
+  if(!c){el.innerHTML='';return}
+  var sh=SHIPS[S.ship];
+  var calls=sh.calls.map(function(k,i){return '<option value="'+i+'"'+(i===S.call?' selected':'')+'>'+new Date(k[0]+'T12:00').toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' · '+k[1]+'</option>'}).join('');
+  var ships=Object.keys(SHIPS).map(function(k){return '<option value="'+k+'"'+(k===S.ship?' selected':'')+'>'+SHIPS[k].n+'</option>'}).join('');
+  var H0=6,H1=21,span=H1-H0;
+  function x(h){return ((h-H0)/span*100).toFixed(2)+'%'}
+  function w(a,b){return ((b-a)/span*100).toFixed(2)+'%'}
+  var lanes=list.map(function(e){
+    var f=cruiseFit(e,c);var s=f?f.start:e.starts[0];var endT=s+e.dur,back=endT+e.tr;
+    var bad=!f;
+    return '<div class="lane"><span class="nm">'+e.t+'<small>'+(f?'Back at pier '+hm(back):'Doesn’t fit · back '+hm(back))+'</small></span><div class="track">'+
+      '<div class="ship" style="left:'+x(c[3])+';width:'+w(c[3],c[4])+'"></div>'+
+      '<div class="buffer" style="left:'+x(c[4]-1.5)+';width:'+w(c[4]-1.5,c[4])+'"></div>'+
+      '<div class="blk tr'+(bad?' bad':'')+'" style="left:'+x(s-e.tr)+';width:'+w(s-e.tr,s)+'"></div>'+
+      '<div class="blk'+(bad?' bad':'')+'" style="left:'+x(s)+';width:'+w(s,endT)+'">'+hm(s)+'–'+hm(endT)+'</div>'+
+      '<div class="blk tr'+(bad?' bad':'')+'" style="left:'+x(endT)+';width:'+w(endT,back)+'"></div>'+
+      '</div></div>';
+  }).join('');
+  var axis='';for(var h=H0;h<H1;h++)axis+='<span>'+(h<10?'0':'')+h+'</span>';
+  el.innerHTML='<div class="cruise"><div class="cruise-h"><h2>Your port day in <em>'+c[2]+'</em></h2>'+
+    '<span style="display:flex;gap:14px;flex-wrap:wrap"><label class="sr" for="shipSel" style="position:absolute;left:-9999px">Ship</label><select id="shipSel">'+ships+'</select><label for="callSel" style="position:absolute;left:-9999px">Port day</label><select id="callSel">'+calls+'</select></span></div>'+
+    '<div class="tl"><div class="tl-in"><div class="axis">'+axis+'</div>'+(lanes||'<p style="padding:14px 0;color:var(--graphite)">No experiences on this island match your filters.</p>')+'</div></div>'+
+    '<div class="tl-legend"><span><i style="background:repeating-linear-gradient(135deg,var(--bone) 0 4px,#ECEAE5 4px 8px);border:1px solid var(--obsidian)"></i>Ship in port '+hm(c[3])+'–'+hm(c[4])+'</span><span><i style="background:rgba(176,135,90,.35)"></i>90-min safety buffer</span><span><i style="background:var(--ash)"></i>Transfer</span><span><i style="background:var(--obsidian)"></i>Experience</span></div></div>';
+}
+
+/* ---------------- Render: results ---------------- */
+function card(e){
+  var c=cruiseCall(),fit=c?cruiseFit(e,c):null;
+  var fmt=S.fmt,p=priceFor(e,fmt);
+  var tierLbl=fmt?TIERN[fmt]:(e.tiers.shared?'Shared':(e.tiers.small?'Small group':'Private'));
+  var alt=[];
+  ['shared','small','private'].forEach(function(t){if(e.tiers[t]&&t!==(fmt||(e.tiers.shared?'shared':(e.tiers.small?'small':'private'))))alt.push(TIERN[t]+' '+'$'+e.tiers[t])});
+  var slots=e.starts.map(function(s){
+    var full=isFull(e,s);
+    return '<button type="button" class="slot'+(full?' full':'')+'"'+(full?' disabled aria-label="'+hm(s)+' full"':'')+'>'+hm(s)+'</button>';
+  }).join('');
+  var flag=c?(fit?'<span class="flag ok mono">Back at pier '+hm(fit.back)+'</span>':''):'<span class="flag mono">'+e.area+'</span>';
+  var facts=[(e.dur%1?e.dur:e.dur)+'h',tod(e)==='golden'?'Golden hour':TOD[tod(e)],e.inc.indexOf('pickup')>-1?'Pickup':'Meeting point',e.cxl<=24?'Free cancel. 24h':'Free cancel. '+e.cxl+'h'].join(' · ');
+  var on=!!saved[e.id];
+  return '<article class="card"><div class="img"><svg class="sc" aria-hidden="true"><use href="#sc-'+e.sc+'"/></svg>'+flag+
+    '<button class="save" type="button" data-id="'+e.id+'" aria-pressed="'+on+'" aria-label="Save"><svg width="15" height="15"><use href="#i-save"/></svg></button></div>'+
+    '<div class="body"><div class="where mono"><span>'+e.area+', '+e.isl+'</span><span>'+e.r.toFixed(2)+' ('+e.rc+')</span></div>'+
+    '<h3><a href="#">'+e.t+'</a></h3><p class="facts">'+facts+'</p><div class="slots" aria-label="Times on '+S.date+'">'+slots+'</div></div>'+
+    '<div class="price"><div><span class="t mono">'+tierLbl+' · from</span><div class="p">US$ '+p+' <small>/ guest</small></div></div><div class="alt">'+alt.join('<br>')+'</div><a class="cta-s" href="#">See dates →</a></div></article>';
+}
+function relaxOptions(){
+  var opts=[];
+  function tryOpt(label,mut){var snap=JSON.parse(JSON.stringify(S));mut();var n=base().length;for(var k in snap)S[k]=snap[k];if(n)opts.push([label,n,mut])}
+  if(S.fmt)tryOpt('Remove '+TIERN[S.fmt],function(){S.fmt=''});
+  S.feel.forEach(function(f){tryOpt('Remove '+FEEL[f],function(){S.feel=S.feel.filter(function(x){return x!==f})})});
+  S.tod.forEach(function(f){tryOpt('Any time of day',function(){S.tod=[]})});
+  if(S.dur.length)tryOpt('Any duration',function(){S.dur=[]});
+  if(S.max<400)tryOpt('Any price',function(){S.max=400});
+  S.good.forEach(function(g){tryOpt('Remove '+GOOD[g],function(){S.good=S.good.filter(function(x){return x!==g})})});
+  S.inc.forEach(function(g){tryOpt('Remove '+INC[g],function(){S.inc=S.inc.filter(function(x){return x!==g})})});
+  if(S.flex.length)tryOpt('Any cancellation window',function(){S.flex=[]});
+  if(S.place&&S.mode==='stay')tryOpt('Search all destinations',function(){S.place=null});
+  var seen={};return opts.filter(function(o){if(seen[o[0]])return false;seen[o[0]]=1;return true}).slice(0,4);
+}
+var RELAX=[];
+function render(){
+  renderFilters();chips();renderContext();
+  var list=sorted(base());
+  var c=cruiseCall(),hidden=0;
+  renderCruise(list);
+  if(c){var fits=list.filter(function(e){return cruiseFit(e,c)});hidden=list.length-fits.length;if(!S.showUnfit)list=fits}
+  // title
+  var t=document.getElementById('title'),st=document.getElementById('subtitle');
+  if(c){t.innerHTML='Port day, <em>done properly.</em>';st.textContent=list.length+' experience'+(list.length===1?'':'s')+' fit your time in '+c[1]+(hidden?' · '+hidden+' more don’t fit your ship’s hours':'');}
+  else if(S.place){t.innerHTML=(S.place.isl||'')+(S.place.area&&S.place.type!=='resort'?', <em>'+S.place.area+'</em>':(S.place.type==='resort'?', <em>from your resort</em>':''));st.textContent=list.length+' hand-picked experience'+(list.length===1?'':'s')+' · '+new Date(S.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'})+' · '+S.guests+(S.guests>=12?'+':'')+' guests';}
+  else{t.innerHTML='Everything, <em>hand-picked.</em>';st.textContent=list.length+' experiences across nine destinations · prices include tax and pickup';}
+  var r=document.getElementById('results');
+  r.className='results'+(S.view==='list'?' list':'');
+  if(!list.length){
+    RELAX=relaxOptions();
+    r.innerHTML='<div class="empty"><span class="mono" style="color:var(--graphite)">No exact match</span><h3>Nothing fits <em>all of that</em>, yet.</h3><p style="color:#3b3935;max-width:56ch">Try removing one filter, or tell a curator exactly what you have in mind. If it exists on the island, they'll know.</p>'+
+      (RELAX.length?'<div class="relax">'+RELAX.map(function(o,i){return '<button type="button" data-relax="'+i+'">'+o[0]+' → <b>'+o[1]+' result'+(o[1]===1?'':'s')+'</b></button>'}).join('')+'</div>':'')+
+      '<div><a class="btn dark" href="#">Ask a curator on WhatsApp →</a></div></div>';
+    return;
+  }
+  var html='';
+  list.forEach(function(e,i){html+=card(e);if(i===(S.view==='list'?2:5)&&list.length>i+1)html+='<div class="inline-cur"><div><h4>Can’t choose? <em>Ask someone who’s been.</em></h4><p>Send your dates and where you’re staying. A curator on the island will reply with two or three suggestions. 7am–10pm local time.</p></div><a class="btn light" href="#">WhatsApp a curator →</a></div>'});
+  if(c&&hidden)html+='<div style="grid-column:1/-1;text-align:center;padding-top:10px"><button type="button" class="resetall" id="toggleUnfit">'+(S.showUnfit?'Hide':'Show')+' the '+hidden+' that don’t fit your ship’s hours</button></div>';
+  r.innerHTML=html;
+}
+
+/* ---------------- Typeahead ---------------- */
+var q=document.getElementById('q'),ta=document.getElementById('ta'),OPTS=[],sel=-1;
+function hl(s,term){if(!term)return s;var i=norm(s).indexOf(norm(term));return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+term.length)+'</mark>'+s.slice(i+term.length)}
+function suggest(){
+  var term=q.value.trim(),t=norm(term),groups=[];
+  function m(s,extra){return !t||norm(s).indexOf(t)>-1||(extra&&norm(extra).indexOf(t)>-1)}
+  var d=ISL.filter(function(i){return m(i,ALIAS[i])}).slice(0,t?4:9).map(function(i){return {type:'isl',label:i,isl:i,ic:'◎',sub:EXP.filter(function(e){return e.isl===i}).length+' experiences'}});
+  if(d.length)groups.push(['Destinations',d]);
+  if(t){
+    var rg=REGIONS.filter(function(r){return m(r[0])}).slice(0,3).map(function(r){return {type:'area',label:r[0]+', '+r[1],isl:r[1],area:r[0],ic:'◌',sub:'Region'}});
+    if(rg.length)groups.push(['Regions',rg]);
+    var rs=RESORTS.filter(function(r){return m(r[0])}).slice(0,4).map(function(r){return {type:'resort',label:r[0],name:r[0],isl:r[1],area:r[2],ic:'⌂',sub:r[2]+', '+r[1]+' · pickup from your resort'}});
+    if(rs.length)groups.push(['Where you’re staying',rs]);
+    var pt=PORTS.filter(function(p){return m(p[0])}).slice(0,3).map(function(p){return {type:'port',label:p[0],isl:p[1],ic:'⚓',sub:p[1]+' · cruise port'}});
+    if(pt.length)groups.push(['Cruise ports',pt]);
+    var ex=EXP.filter(function(e){return m(e.t)}).slice(0,4).map(function(e){return {type:'exp',label:e.t,isl:e.isl,id:e.id,ic:'✦',sub:e.area+', '+e.isl}});
+    if(ex.length)groups.push(['Experiences',ex]);
+  }
+  OPTS=[];var html='';
+  groups.forEach(function(g){html+='<div class="grp mono">'+g[0]+'</div>';g[1].forEach(function(o){var i=OPTS.length;OPTS.push(o);html+='<div class="opt" role="option" id="opt'+i+'" data-i="'+i+'" aria-selected="false"><span class="ic">'+o.ic+'</span><span><b>'+hl(o.label,term)+'</b><small>'+o.sub+'</small></span><span class="r mono">↵</span></div>'})});
+  if(!OPTS.length)html='<div class="grp mono">No match for “'+term.replace(/</g,'&lt;')+'”</div><div class="opt" data-curator="1"><span class="ic">✆</span><span><b>Ask a curator</b><small>We’ll find it, or tell you honestly if it doesn’t exist</small></span><span class="r mono">↵</span></div>';
+  html+='<div class="hint">Tip: type your resort or cruise port, e.g. “Sugar Beach”, “Cozumel”, “Cabo”.</div>';
+  ta.innerHTML=html;ta.hidden=false;q.setAttribute('aria-expanded','true');sel=-1;
+}
+function pick(o){
+  ta.hidden=true;q.setAttribute('aria-expanded','false');
+  if(o.type==='port'){
+    // switch to cruise mode and choose a matching sample call
+    var found=null;Object.keys(SHIPS).forEach(function(k){SHIPS[k].calls.forEach(function(c,i){if(!found&&c[2]===o.isl)found=[k,i]})});
+    if(found){S.ship=found[0];S.call=found[1];setMode('cruise');q.value=o.label;render();return}
+  }
+  S.place={type:o.type,label:o.label,isl:o.isl,area:o.area,id:o.id,name:o.name};
+  q.value=o.label;render();
+}
+q.addEventListener('focus',suggest);
+q.addEventListener('input',suggest);
+q.addEventListener('keydown',function(e){
+  if(ta.hidden)return;
+  var opts=ta.querySelectorAll('.opt');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;[].forEach.call(opts,function(o,i){o.setAttribute('aria-selected',i===sel?'true':'false')});opts[sel].scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',opts[sel].id||'')}
+  else if(e.key==='Enter'){e.preventDefault();var o=opts[sel<0?0:sel];if(o&&o.dataset.i!==undefined)pick(OPTS[+o.dataset.i]);else ta.hidden=true}
+  else if(e.key==='Escape'){ta.hidden=true}
+});
+ta.addEventListener('mousedown',function(e){var o=e.target.closest('.opt');if(!o)return;e.preventDefault();if(o.dataset.i!==undefined)pick(OPTS[+o.dataset.i]);else ta.hidden=true});
+document.addEventListener('click',function(e){if(!e.target.closest('.bf'))ta.hidden=true});
+
+/* ---------------- Mode ---------------- */
+var f2=document.getElementById('f2'),f3=document.getElementById('f3');
+var f2html=f2.innerHTML,f3html=f3.innerHTML;
+function setMode(m){
+  S.mode=m;
+  [].forEach.call(document.querySelectorAll('.modesw button'),function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false')});
+  if(m==='cruise'){
+    f2.innerHTML='<label class="label" for="shipTop">Ship</label><select id="shipTop">'+Object.keys(SHIPS).map(function(k){return '<option value="'+k+'"'+(k===S.ship?' selected':'')+'>'+SHIPS[k].n.replace('Sample itinerary · ','')+'</option>'}).join('')+'</select>';
+    f3.innerHTML='<label class="label" for="guests">Guests</label><select id="guests"><option value="2">2 guests</option><option value="4">3–4 guests</option><option value="8">5–8 guests</option></select>';
+    q.placeholder='Port, e.g. Castries';
+  }else{
+    f2.innerHTML=f2html;f3.innerHTML=f3html;q.placeholder='Island, resort, port or experience';
+    document.getElementById('date').value=S.date;
+    if(q.value&&(!S.place))q.value='';
+  }
+  bindBar();
+}
+function bindBar(){
+  var d=document.getElementById('date');if(d)d.addEventListener('change',function(){S.date=d.value;render()});
+  var g=document.getElementById('guests');if(g){g.value=String(S.guests);if(!g.value)g.selectedIndex=0;g.addEventListener('change',function(){S.guests=+g.value;render()})}
+  var sh=document.getElementById('shipTop');if(sh)sh.addEventListener('change',function(){S.ship=sh.value;S.call=0;render()});
+}
+[].forEach.call(document.querySelectorAll('.modesw button'),function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);render()})});
+document.getElementById('bar').addEventListener('submit',function(e){e.preventDefault();ta.hidden=true;
+  if(q.value&&!S.place&&S.mode==='stay'){suggest();var o=OPTS[0];if(o)pick(o);ta.hidden=true}else render()});
+
+/* ---------------- Events ---------------- */
+document.getElementById('filters').addEventListener('change',function(e){
+  var i=e.target;if(i.dataset.g){var g=i.dataset.g;if(i.checked){if(S[g].indexOf(i.value)<0)S[g].push(i.value)}else S[g]=S[g].filter(function(x){return x!==i.value});render()}
+});
+document.getElementById('fmt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.fmt=S.fmt===b.dataset.v?'':b.dataset.v;render()});
+var maxEl=document.getElementById('max');
+maxEl.addEventListener('input',function(){S.max=+maxEl.value;document.getElementById('maxv').textContent=S.max>=400?'Any':'US$ '+S.max});
+maxEl.addEventListener('change',function(){S.max=+maxEl.value;render()});
+document.getElementById('reset').addEventListener('click',function(){S.fmt='';S.feel=[];S.tod=[];S.dur=[];S.max=400;S.good=[];S.inc=[];S.flex=[];render()});
+document.getElementById('sort').addEventListener('change',function(e){S.sort=e.target.value;render()});
+[].forEach.call(document.querySelectorAll('.views button'),function(b){b.addEventListener('click',function(){S.view=b.dataset.view;[].forEach.call(document.querySelectorAll('.views button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
+document.getElementById('why').addEventListener('click',function(){document.getElementById('spec').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('click',function(e){
+  var r=e.target.closest('[data-rm]');if(r){rm(r.dataset.rm,r.dataset.v);render();return}
+  var x=e.target.closest('[data-relax]');if(x){RELAX[+x.dataset.relax][2]();render();return}
+  var s=e.target.closest('.save');if(s){var id=s.dataset.id;if(saved[id])delete saved[id];else saved[id]=1;try{localStorage.setItem('unik-saved',JSON.stringify(saved))}catch(err){}s.setAttribute('aria-pressed',saved[id]?'true':'false');return}
+  if(e.target.id==='toggleUnfit'){S.showUnfit=!S.showUnfit;render();return}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='shipSel'){S.ship=e.target.value;S.call=0;var st=document.getElementById('shipTop');if(st)st.value=S.ship;render()}
+  if(e.target.id==='callSel'){S.call=+e.target.value;render()}
+});
+var fl=document.getElementById('filters');
+document.getElementById('openf').addEventListener('click',function(){fl.classList.add('open')});
+document.getElementById('closef').addEventListener('click',function(){fl.classList.remove('open')});
+
+/* Initial example state: a planner staying at a St Lucia resort */
+bindBar();
+S.place={type:'resort',label:'Sugar Beach, a Viceroy Resort',name:'Sugar Beach, a Viceroy Resort',isl:'St Lucia',area:'Soufrière'};
+q.value=S.place.label;
+render();
+})();
+</script>

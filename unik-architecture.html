@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unik Platform Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Working document in the Unik identity: single deliberate look, painted explicitly. */
+:root{
+  --obsidian:#0C0B0A; --ink:#1E1D1B; --graphite:#6B6862; --ash:#A7A39C; --mist:#DCD9D3;
+  --bone:#F3F2EF; --white:#FFFFFF; --sand:#E4D6BD; --bronze:#B0875A; --bronze-ink:#7A5A36;
+  --serif:"Bodoni Moda","Didot","Bodoni 72","Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gutter:clamp(16px,4vw,48px); --max:1320px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--obsidian);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.label{font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+p{margin:0;max-width:68ch}
+h1,h2,h3,h4{margin:0}
+.muted{color:var(--graphite)}
+
+/* Masthead */
+.mast{background:var(--obsidian);color:var(--bone)}
+.mast .wrap{padding-block:40px 0}
+.mast-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ash)}
+.mast h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:.95;letter-spacing:-.02em;margin:28px 0 18px;text-wrap:balance}
+.mast h1 em{color:var(--sand)}
+.mast .intro{color:var(--ash);font-size:16px;max-width:70ch;padding-bottom:32px}
+.symbol{width:40px;height:34px;color:var(--sand)}
+
+/* Sheet tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--obsidian);border-top:1px solid rgba(243,242,239,.12)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;gap:10px;align-items:baseline;background:#1b1a18;color:var(--ash);border:0;padding:12px 18px 12px;cursor:pointer;font:inherit;white-space:nowrap}
+.tab .n{font-family:var(--mono);font-size:10px}
+.tab .t{font-variation-settings:"wdth" 112;font-weight:600;font-size:13px;letter-spacing:.04em}
+.tab:hover{color:var(--white)}
+.tab[aria-selected="true"]{background:var(--bone);color:var(--obsidian)}
+
+/* Sheet */
+.sheet{padding-block:56px 96px}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end;margin-bottom:48px;padding-bottom:28px;border-bottom:1px solid var(--obsidian)}
+.sheet-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.sheet-head h2 em{font-style:italic}
+.sheet-head p{color:#3b3935;font-size:16px}
+.eyebrow{color:var(--graphite);margin-bottom:14px;display:block}
+h3.block{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.1;margin:72px 0 20px;letter-spacing:-.01em}
+h3.block:first-child{margin-top:0}
+.sub{font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+
+/* Callout */
+.gap{background:var(--obsidian);color:var(--bone);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
+.gap .q{font-family:var(--serif);font-size:clamp(24px,2.8vw,38px);line-height:1.12}
+.gap .q em{color:var(--sand)}
+.gap ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.gap li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:var(--ash)}
+.gap li b{color:var(--white);font-weight:500}
+.gap li::before{content:"✓";color:var(--bronze)}
+
+/* Matrix table */
+.scroll{overflow-x:auto;border:1px solid var(--mist);background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--mist)}
+thead th{background:var(--obsidian);color:var(--bone);font-weight:500;position:sticky;top:0}
+thead th small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ash);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;font-weight:400}
+tbody th{font-variation-settings:"wdth" 112;font-weight:600;font-size:12px;background:var(--bone);white-space:nowrap}
+.matrix{min-width:1180px}
+.matrix td.u,.matrix th.u{background:#F7EFE3}
+.matrix thead th.u{background:var(--bronze);color:var(--obsidian)}
+.matrix thead th.u small{color:var(--obsidian);opacity:.7}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;border:1px solid var(--obsidian)}
+.dot.f{background:var(--obsidian)} .dot.h{background:linear-gradient(90deg,var(--obsidian) 50%,transparent 50%)} .dot.e{background:transparent}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;color:var(--graphite)}
+.uv{color:var(--graphite);font-style:italic}
+
+/* Site cards */
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--mist);border:1px solid var(--mist)}
+.site{background:var(--white);padding:22px;display:flex;flex-direction:column;gap:12px}
+.site .grp{color:var(--graphite)}
+.site h4{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.05}
+.site .what{font-size:13.5px;color:#3b3935}
+.site ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
+.site li{padding-left:16px;position:relative}
+.site .steal li::before{content:"+";position:absolute;left:0;color:var(--bronze-ink);font-weight:700}
+.site .avoid li::before{content:"–";position:absolute;left:0;color:var(--graphite)}
+.site .avoid li{color:var(--graphite)}
+.site .tagrow{margin-top:auto;padding-top:10px;border-top:1px solid var(--mist);color:var(--graphite)}
+
+/* Sitemap */
+.nav-spec{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.navbar{background:var(--white);border:1px solid var(--mist);padding:14px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px}
+.navbar .lg{font-family:var(--serif);letter-spacing:.34em;font-size:16px;margin-right:8px}
+.navbar .r{margin-left:auto;display:flex;gap:14px;color:var(--graphite)}
+.navbar .wa{color:var(--obsidian);font-weight:600}
+.phone-tabs{background:var(--white);border:1px solid var(--mist);display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:11px}
+.phone-tabs div{padding:12px 4px;border-right:1px solid var(--mist)}
+.phone-tabs div:last-child{border-right:0;background:var(--obsidian);color:var(--white)}
+.phone-tabs b{display:block;font-size:16px;font-weight:400;margin-bottom:2px}
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--mist);border:1px solid var(--mist);margin-top:28px}
+.branch{background:var(--white);padding:20px}
+.branch.future{background:repeating-linear-gradient(135deg,var(--bone) 0 8px,var(--white) 8px 16px)}
+.branch h4{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:4px}
+.branch .url{font-family:var(--mono);font-size:11px;color:var(--bronze-ink);margin-bottom:14px;display:block;word-break:break-all}
+.branch ul{margin:0;padding:0;list-style:none;font-size:13px;display:grid;gap:0}
+.branch li{padding:7px 0;border-top:1px solid var(--mist);display:flex;justify-content:space-between;gap:10px}
+.branch li span:last-child{font-family:var(--mono);font-size:10.5px;color:var(--graphite);text-align:right}
+.root{background:var(--obsidian);color:var(--bone);padding:18px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.root b{font-family:var(--serif);font-weight:400;font-size:26px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.rules > div{border-top:1px solid var(--obsidian);padding-top:14px}
+.rules p{font-size:14px;color:#3b3935}
+
+/* Journey */
+.personas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--mist);border:1px solid var(--mist)}
+.persona{background:var(--white);padding:24px;display:grid;gap:10px;align-content:start}
+.persona h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05}
+.persona dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px}
+.persona dt{font-family:var(--mono);font-size:10.5px;color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.persona dd{margin:0}
+.journey{min-width:1100px}
+.journey thead th{text-align:left}
+.journey tbody th{width:150px}
+.journey td{font-size:13px}
+.journey td.fear{color:var(--graphite);font-style:italic}
+.journey td.ans b{font-weight:600}
+
+/* Flows */
+.flow{margin-bottom:56px}
+.flow-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:16px}
+.flow-head h4{font-family:var(--serif);font-weight:400;font-size:28px}
+.flow-head h4 em{color:var(--bronze-ink)}
+.chain{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px}
+.step{flex:1 0 170px;background:var(--white);border:1px solid var(--mist);padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.step.key{background:var(--obsidian);color:var(--bone);border-color:var(--obsidian)}
+.step.win{background:var(--bronze);border-color:var(--bronze)}
+.step .k{font-family:var(--mono);font-size:10px;color:var(--graphite);text-transform:uppercase;letter-spacing:.06em}
+.step.key .k{color:var(--ash)} .step.win .k{color:var(--obsidian)}
+.step b{font-weight:600;font-size:14px;line-height:1.25}
+.step span.d{font-size:12.5px;line-height:1.45}
+.arrow{flex:0 0 26px;display:grid;place-items:center;color:var(--graphite);font-size:16px}
+.branchrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.branchrow div{flex:1 1 260px;border:1px dashed var(--ash);padding:12px 14px;font-size:12.5px;background:transparent}
+.branchrow b{font-weight:600}
+.checkout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--mist);border:1px solid var(--mist)}
+.co{background:var(--white);padding:20px;display:grid;gap:10px;align-content:start}
+.co h5{margin:0;font-family:var(--serif);font-weight:500;font-size:20px}
+.co ul{margin:0;padding-left:16px;font-size:13px;display:grid;gap:4px}
+.co .where{color:var(--graphite)}
+
+/* Blueprints */
+.bp-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+.wire{background:var(--white);border:1px solid var(--mist);padding:10px;display:grid;gap:6px}
+.wb{border:1px solid var(--mist);background:var(--bone);padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.wb .no{font-family:var(--mono);font-size:10px;background:var(--obsidian);color:var(--white);min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.wb.dark{background:var(--obsidian);color:var(--bone);border-color:var(--obsidian)}
+.wb.dark .no{background:var(--bone);color:var(--obsidian)}
+.wb.tall{min-height:150px;align-items:end}
+.wb.mid{min-height:84px;align-items:end}
+.wb.hl{background:#F7EFE3;border-color:var(--bronze)}
+.wb .row{display:flex;gap:6px;flex-wrap:wrap}
+.wb .chip{border:1px solid currentColor;border-radius:99px;padding:2px 8px;font-size:10.5px}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:6px;align-items:start}
+.split .col{display:grid;gap:6px}
+.widget{position:sticky;top:70px;border:1.5px solid var(--obsidian);background:var(--white);padding:12px;display:grid;gap:8px;font-size:12px}
+.widget .tier{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--obsidian)}
+.widget .tier span{padding:6px 4px;text-align:center;font-size:10.5px;border-right:1px solid var(--obsidian)}
+.widget .tier span:last-child{border-right:0}
+.widget .tier .on{background:var(--obsidian);color:var(--white)}
+.widget .f{border:1px solid var(--mist);padding:7px 9px;display:flex;justify-content:space-between}
+.widget .cta{background:var(--obsidian);color:var(--white);text-align:center;padding:10px;font-variation-settings:"wdth" 125;font-weight:600;letter-spacing:.14em;font-size:10.5px;text-transform:uppercase}
+.widget .fine{color:var(--graphite);font-size:11px;line-height:1.4}
+.notes{display:grid;gap:0;counter-reset:n}
+.note{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--mist);font-size:13.5px}
+.note .no{font-family:var(--mono);font-size:10px;background:var(--obsidian);color:var(--white);width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.note b{font-weight:600}
+.note .src{display:block;color:var(--graphite);font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.phone{border:8px solid var(--obsidian);border-radius:30px;background:var(--white);overflow:hidden;max-width:290px;width:100%;margin-inline:auto;display:flex;flex-direction:column;aspect-ratio:9/18.5}
+.phone .scr{flex:1;padding:10px;display:grid;gap:6px;align-content:start;overflow:hidden;font-size:11.5px}
+.phone .bar{background:var(--obsidian);color:var(--white);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.phone .bar .b{background:var(--white);color:var(--obsidian);padding:6px 10px;font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.phone .wb{padding:8px 10px;font-size:11px}
+.phone-cap{text-align:center;margin-top:10px;color:var(--graphite)}
+.apay{background:var(--obsidian);color:var(--white);text-align:center;padding:10px;font-weight:600;font-size:12px}
+
+/* Measure */
+.funnel{display:grid;gap:4px}
+.fn{display:grid;grid-template-columns:220px minmax(0,1fr) 90px;gap:16px;align-items:center;font-size:13.5px}
+.fn .barw{height:34px;background:var(--mist);position:relative}
+.fn .barw i{position:absolute;inset:0 auto 0 0;background:var(--obsidian)}
+.fn .barw i.b{background:var(--bronze)}
+.fn .v{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.fn .lbl b{display:block;font-weight:600}
+.fn .lbl span{color:var(--graphite);font-size:12px}
+.tests td:first-child{font-family:var(--mono);font-size:11px;color:var(--graphite);white-space:nowrap}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--mist);border:1px solid var(--mist)}
+.phase > div{background:var(--white);padding:22px;display:grid;gap:10px;align-content:start}
+.phase > div.now{background:var(--obsidian);color:var(--bone)}
+.phase h4{font-family:var(--serif);font-weight:400;font-size:26px}
+.phase ul{margin:0;padding-left:16px;font-size:13px;display:grid;gap:5px}
+.phase .now .mono{color:var(--sand)}
+.sources{margin-top:64px;padding-top:20px;border-top:1px solid var(--mist);font-size:12px;color:var(--graphite);display:grid;gap:6px}
+.sources a{word-break:break-all}
+
+footer{background:var(--obsidian);color:var(--ash)}
+footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tree{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checkout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bp-grid,.nav-spec,.gap,.sheet-head{grid-template-columns:minmax(0,1fr)}
+  .phones{grid-template-columns:minmax(0,1fr)}
+  .personas,.phase,.rules{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .sites,.tree,.checkout{grid-template-columns:minmax(0,1fr)}
+  .fn{grid-template-columns:minmax(0,1fr) 70px}
+  .fn .barw{grid-column:1 / -1;grid-row:2}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .widget{position:static}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="crown">
+    <path d="M0 0 C-11 -9 -23 -7 -29 3 C-21 -3 -11 -3 0 1Z"/><path d="M0 0 C11 -9 23 -7 29 3 C21 -3 11 -3 0 1Z"/>
+    <path d="M0 0 C-7 -13 -17 -17 -24 -15 C-15 -13 -7 -7 0 0Z"/><path d="M0 0 C7 -13 17 -17 24 -15 C15 -13 7 -7 0 0Z"/>
+    <path d="M0 0 C-1 -11 3 -19 8 -21 C4 -15 2 -7 1 0Z"/>
+  </g>
+  <symbol id="sym" viewBox="0 0 120 100"><g fill="currentColor">
+    <path d="M44 80 C46 62 48 46 50 34 L53 34 C51 46 49 62 48 80 Z"/><use href="#crown" transform="translate(51.5 33)"/>
+    <path d="M71 80 C72 70 73 61 74 54 L76 54 C75 61 74 70 73.5 80 Z"/><use href="#crown" transform="translate(75 53.5) scale(.62)"/>
+    <path d="M12 80 C30 97 78 93 104 31 C74 84 34 91 12 80 Z"/>
+    <g transform="translate(106 27) rotate(-52)"><ellipse cx="0" cy="0" rx="8" ry="1.7"/><path d="M1 0 L-3 -8 L-1 -8 L5 0 L-1 8 L-3 8 Z"/><path d="M-6 0 L-8.5 -3.5 L-7.3 -3.5 L-4 0 L-7.3 3.5 L-8.5 3.5 Z"/></g>
+  </g></symbol>
+</defs></svg>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top mono"><span style="display:flex;gap:12px;align-items:center"><svg class="symbol" aria-hidden="true"><use href="#sym"/></svg>Unik Travel · Platform blueprint v0.1</span><span>Benchmark researched live · 29 Sept 2026</span></div>
+    <h1>Built to sell, <em>designed to feel rare.</em></h1>
+    <p class="intro">This blueprint covers the tours platform: a benchmark of eight competitors, the sitemap, the customer journey, three sales flows, page layouts and how to measure results. Every decision aims at one goal: more confirmed bookings, without Unik looking like a discount marketplace.</p>
+  </div>
+  <nav class="tabs" aria-label="Sheets">
+    <div class="wrap" role="tablist">
+      <button class="tab" role="tab" data-sheet="benchmark" aria-selected="true"><span class="n">01</span><span class="t">Benchmark</span></button>
+      <button class="tab" role="tab" data-sheet="sitemap" aria-selected="false"><span class="n">02</span><span class="t">Sitemap</span></button>
+      <button class="tab" role="tab" data-sheet="journey" aria-selected="false"><span class="n">03</span><span class="t">Customer journey</span></button>
+      <button class="tab" role="tab" data-sheet="flows" aria-selected="false"><span class="n">04</span><span class="t">Sales flows</span></button>
+      <button class="tab" role="tab" data-sheet="blueprints" aria-selected="false"><span class="n">05</span><span class="t">Page blueprints</span></button>
+      <button class="tab" role="tab" data-sheet="measure" aria-selected="false"><span class="n">06</span><span class="t">Measure &amp; launch</span></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===================== 01 BENCHMARK ===================== -->
+<section class="sheet" id="benchmark" role="tabpanel">
+  <div class="wrap">
+    <div class="sheet-head">
+      <div><span class="eyebrow mono">Sheet 01 · 8 sites · 4 groups</span><h2>What the market does, <em>and the gap it leaves.</em></h2></div>
+      <p>Luxury agencies have the right feel but make you fill in a form and wait. Marketplaces make booking instant but look cheap. The Caribbean specialists own the market but hide private tours and pile tax, tips and pickup on top of the price. Unik takes the best of each group.</p>
+    </div>
+
+    <div class="gap">
+      <div class="q">None of the eight offers all five of these together. <em>That combination is Unik's position.</em></div>
+      <ul>
+        <li><span><b>Instant booking for private tours</b>. Private is inquiry-only at Black Tomato, Virtuoso, Caribbean Girl, and at Island Routes via a concierge form.</span></li>
+        <li><span><b>An all-in price</b>, with tax, tip and pickup included. Caribbean Girl adds 12.5% tax plus a 10–20% tip; Island Routes shows prices before tax.</span></li>
+        <li><span><b>Pickup from any resort or cruise port, and a back-to-ship promise.</b> Only Viator has a shore-excursion guarantee, and Island Routes has nothing for cruise guests.</span></li>
+        <li><span><b>A real person on WhatsApp</b>. Among the eight, only Caribbean Girl offers it.</span></li>
+        <li><span><b>A short, hand-picked selection</b>. Viator lists 600+ experiences in St Lucia and Island Routes 81.</span></li>
+      </ul>
+    </div>
+
+    <h3 class="block">Side-by-side matrix</h3>
+    <div class="scroll">
+      <table class="matrix">
+        <thead><tr>
+          <th scope="col">Criterion</th>
+          <th scope="col">Virtuoso<small>Luxury network</small></th>
+          <th scope="col">Black Tomato<small>Luxury agency</small></th>
+          <th scope="col">Context Travel<small>Premium tours</small></th>
+          <th scope="col">Airbnb Exp.<small>Premium tours</small></th>
+          <th scope="col">Viator<small>Marketplace</small></th>
+          <th scope="col">GetYourGuide<small>Marketplace</small></th>
+          <th scope="col">Island Routes<small>Caribbean</small></th>
+          <th scope="col">Caribbean Girl<small>Caribbean operator</small></th>
+          <th scope="col" class="u">Unik<small>Proposed</small></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Booking model</th><td><span class="dot e"></span>Advisor only</td><td><span class="dot e"></span>Enquiry → matched expert</td><td><span class="dot h"></span>Online, confirmed within 2 business days</td><td><span class="dot f"></span>Instant, app-first</td><td><span class="dot f"></span>Instant</td><td><span class="dot f"></span>Instant</td><td><span class="dot f"></span>Instant cart; private via concierge</td><td><span class="dot e"></span>Inquiry → quote</td><td class="u"><span class="dot f"></span><b>Instant</b> for day tours; curator for custom trips</td></tr>
+          <tr><th scope="row">Price display</th><td><span class="uv">Through advisor (unverified)</span></td><td>"From £13,000pp", with what's included spelled out</td><td>Private flat fee next to group price per person</td><td>"From $X / guest", sometimes struck through</td><td>"From $X", sometimes struck through, "per group up to 8"</td><td>"From $X", "per group up to N"</td><td>USD per person, before tax</td><td>Per charter + 12.5% tax + tip</td><td class="u"><b>All-in</b>: per guest or per group, tax and pickup included</td></tr>
+          <tr><th scope="row">Private vs. group</th><td>Tour types (private, escorted…)</td><td>All tailor-made</td><td><b>Private/Group toggle</b> on the tour page</td><td>Per listing</td><td>Shown in copy, "per group" price</td><td>"Private option available" on the card</td><td>Shared / Private / Bespoke tiles</td><td>Private only</td><td class="u"><b>Shared · Small group · Private</b> toggle on every tour</td></tr>
+          <tr><th scope="row">Cancellation</th><td class="uv">Per operator</td><td class="uv">Per quote</td><td>100% at 30+ days, 50% up to 48h</td><td>Full refund up to 1 day before</td><td>Free up to 24h</td><td>Free up to 24h</td><td>"Flexible" (field empty on sample)</td><td>Full refund at 6+ weeks, nothing under 10 days</td><td class="u"><b>Free up to 24h</b> (72h for boats), full refund if weather cancels</td></tr>
+          <tr><th scope="row">Pay later</th><td>—</td><td>—</td><td>No, paid in full</td><td class="uv">Unverified</td><td>Reserve Now & Pay Later</td><td>"Pay nothing today", Klarna</td><td class="uv">Unverified</td><td>50% deposit</td><td class="u"><b>Pay nothing today</b>; charged 72h before</td></tr>
+          <tr><th scope="row">Pickup & cruise</th><td>—</td><td>Transfers included</td><td>—</td><td>—</td><td>Hotel question + shore-excursion guarantee</td><td>Pickup shown as a feature</td><td>Hotel pickup zones; nothing for cruise guests</td><td>Port Castries, timed to the ship</td><td class="u"><b>Resort search + ship/port picker + Back-to-Ship Promise</b></td></tr>
+          <tr><th scope="row">Human contact</th><td>Advisor directory</td><td>Phone, video call, no WhatsApp</td><td>Email / FAQ</td><td>Message the host</td><td>24/7 support</td><td>24/7 support</td><td>Concierge form</td><td>WhatsApp, call or text</td><td class="u"><b>WhatsApp curator</b>, reply in under 10 minutes, 7am–10pm local time</td></tr>
+          <tr><th scope="row">Reviews</th><td>Verified travelers only</td><td>Trustpilot + press</td><td>3,376 reviews on one tour; expert profiles</td><td>Quote above the fold; 6 cards, then "show all"</td><td>Histogram + host replies</td><td><b>Sub-scores</b> (guide, transport, value), verified bookings, photos</td><td>TripAdvisor 4.9 quotes</td><td>15 Google reviews</td><td class="u">Verified bookers only, with sub-scores: <b>Privacy · Host · Vessel · Value</b></td></tr>
+          <tr><th scope="row">Curation</th><td><span class="dot f"></span>High</td><td><span class="dot f"></span>Very high</td><td><span class="dot f"></span>High</td><td><span class="dot h"></span>Medium</td><td><span class="dot e"></span>Low; paid placement</td><td><span class="dot h"></span>Premium "Originals" line mixed with cheap tours</td><td><span class="dot e"></span>Low; $22 to $6,826 in one list</td><td><span class="dot f"></span>High (one boat)</td><td class="u"><span class="dot f"></span><b>8–15 per island</b>, no paid placement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend mono"><span><span class="dot f"></span>Strong</span><span><span class="dot h"></span>Partial</span><span><span class="dot e"></span>Weak / absent</span><span class="uv" style="text-transform:none;letter-spacing:0;font-family:var(--sans)">Italic = could not be verified live</span></div>
+
+    <h3 class="block">Site by site: what to copy, what to avoid</h3>
+    <div class="sites">
+      <article class="site"><span class="grp mono">A · Luxury feel</span><h4>Virtuoso</h4><p class="what">A network of 20,000+ advisors. Tours can only be booked through an advisor, and every booking comes with extra perks.</p>
+        <ul class="steal"><li>A named "Unik Privileges" block on every tour (welcome drink, upgrade)</li><li>Reviews only from guests who actually booked</li><li>Browsing by interest: Wellness, Family, Food &amp; Wine</li></ul>
+        <ul class="avoid"><li>Making people find an advisor before they can book</li><li>Pages that only load with scripts or a login, which hurts search ranking</li></ul>
+        <span class="tagrow mono">virtuoso.com</span></article>
+      <article class="site"><span class="grp mono">A · Luxury feel</span><h4>Black Tomato</h4><p class="what">Tailor-made trips by enquiry only. The most emotional, editorial brand of the eight.</p>
+        <ul class="steal"><li>Search by feeling and month ("How do you want to feel?")</li><li>A "From $X · ideal length" line that says what's included</li><li>Asking budget band and timing in the enquiry, so leads arrive qualified</li></ul>
+        <ul class="avoid"><li>Enquiry-only for simple products</li><li>No WhatsApp or chat</li></ul>
+        <span class="tagrow mono">blacktomato.com</span></article>
+      <article class="site"><span class="grp mono">B · Premium tours</span><h4>Context Travel</h4><p class="what">Tours led by experts (often PhDs), private or in groups of up to 10.</p>
+        <ul class="steal"><li><b>Private and group prices side by side</b> on every card, plus a toggle on the tour page</li><li>The expert shown with photo, title and credentials</li><li>"Best for…" collections: first-timers, families, food</li></ul>
+        <ul class="avoid"><li>Confirmation "within two business days"</li><li>Strict 30-day / 50% cancellation rules</li></ul>
+        <span class="tagrow mono">contexttravel.com</span></article>
+      <article class="site"><span class="grp mono">B · Premium tours</span><h4>Airbnb Experiences</h4><p class="what">Relaunched in 2025. Hosts must prove their expertise, and bookings are instant in the app.</p>
+        <ul class="steal"><li>Free cancellation and one guest quote above the fold</li><li>Itinerary as numbered steps, each with a photo</li><li>Available time slots shown up front, plus "Happening today / tomorrow" rows</li></ul>
+        <ul class="avoid"><li>Endless carousels and struck-through prices</li><li>Requiring an account to book</li></ul>
+        <span class="tagrow mono">airbnb.com/experiences</span></article>
+      <article class="site"><span class="grp mono">C · Conversion mechanics</span><h4>Viator</h4><p class="what">A Tripadvisor marketplace. St Lucia alone has 600+ results, and a sample private catamaran costs $2,000 per group.</p>
+        <ul class="steal"><li>"Reserve now, pay later" plus free cancellation inside the booking box</li><li>Real scarcity: "booked 107 days in advance on average"</li><li>A shore-excursion guarantee with a filter; per-group pricing</li></ul>
+        <ul class="avoid"><li>Sponsored carousels right under the tour title</li><li>"Likely to sell out" badges and struck-through prices</li></ul>
+        <span class="tagrow mono">viator.com</span></article>
+      <article class="site"><span class="grp mono">C · Conversion mechanics</span><h4>GetYourGuide</h4><p class="what">A marketplace with a premium "Originals" line, e.g. exclusive after-hours access.</p>
+        <ul class="steal"><li>Review sub-scores, "Verified booking" tags and guest photos</li><li>A feature line on each card: duration · private · pickup · meal</li><li>Apple Pay, Google Pay and Klarna at checkout</li></ul>
+        <ul class="avoid"><li>Diluting the premium line: the Originals hub now includes $32 tours</li><li>"Booked 17 times yesterday"</li></ul>
+        <span class="tagrow mono">getyourguide.com</span></article>
+      <article class="site"><span class="grp mono">D · Your market</span><h4>Island Routes</h4><p class="what">Sandals' tour company: 9 islands, instant cart, pickup by hotel zone.</p>
+        <ul class="steal"><li>Island → region structure (St Lucia: Castries, Soufrière, Vieux Fort)</li><li>Blocks for "Not recommended for · What to bring · Dress code"</li><li>A trust strip right under the destinations</li></ul>
+        <ul class="avoid"><li>A mass-market catalog ($22 next to $6,826)</li><li>Private tours hidden behind a form; nothing for cruise guests</li></ul>
+        <span class="tagrow mono">islandroutes.com</span></article>
+      <article class="site"><span class="grp mono">D · Your market</span><h4>Caribbean Girl</h4><p class="what">A private catamaran in St Lucia with one group per day, priced from $1,100 per charter.</p>
+        <ul class="steal"><li>A cruise-guest block on the tour page ("timed to your ship")</li><li>"Upgrade your experience" add-ons and an FAQ</li><li>Plain-language deposit and weather policy</li></ul>
+        <ul class="avoid"><li>Tax and tip added on top of the price</li><li>Payment split across card, Venmo and cash</li></ul>
+        <span class="tagrow mono">caribbeangirlluxurycharters.com</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 SITEMAP ===================== -->
+<section class="sheet" id="sitemap" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sheet-head">
+      <div><span class="eyebrow mono">Sheet 02 · Information architecture</span><h2>Every page, <em>three taps from a booking.</em></h2></div>
+      <p>The structure is organized by island first, because that is how guests think ("I'm going to St Lucia"). Collections give a second way in, by mood. Hotels, transfers and villas have reserved slots so they can be added later without redesigning the site.</p>
+    </div>
+
+    <h3 class="block">Navigation</h3>
+    <div class="nav-spec">
+      <div>
+        <p class="sub">Desktop header</p>
+        <div class="navbar"><span class="lg">UNIK</span><span>Destinations ▾</span><span>Collections ▾</span><span>Private &amp; Bespoke</span><span>Cruise days</span><span class="r"><span>Search</span><span>Saved</span><span>USD</span><span class="wa">WhatsApp a curator</span></span></div>
+        <p class="muted" style="font-size:13px;margin-top:10px">The Destinations menu opens a panel with all 9 islands, each showing a photo, "from $" and the number of experiences. Collections opens the numbered editions (N° 01 to N° 06).</p>
+      </div>
+      <div>
+        <p class="sub">Mobile bottom bar</p>
+        <div class="phone-tabs"><div><b>◎</b>Explore</div><div><b>⌕</b>Search</div><div><b>♡</b>Saved</div><div><b>▤</b>Trips</div><div><b>✆</b>Curator</div></div>
+        <p class="muted" style="font-size:13px;margin-top:10px">The curator (WhatsApp) sits at the thumb's resting spot on every screen.</p>
+      </div>
+    </div>
+
+    <h3 class="block">Page tree</h3>
+    <div class="root"><b>Home</b><span class="mono">unik.travel/ · hero search: island · date · guests · "I'm on a cruise"</span></div>
+    <div class="tree">
+      <div class="branch"><h4>Destinations</h4><span class="url">/[island]/[region]/</span>
+        <ul><li><span>Jamaica</span><span>Montego Bay · Negril · Ocho Rios</span></li><li><span>Dominican Rep.</span><span>Punta Cana · Samaná</span></li><li><span>Cancún</span><span>Riviera Maya · Tulum</span></li><li><span>Los Cabos</span><span>Cabo · San José</span></li><li><span>Antigua</span><span>St John's · English Harbour</span></li><li><span>Costa Rica</span><span>Guanacaste · Arenal</span></li><li><span>Barbados</span><span>West · South coast</span></li><li><span>St Lucia</span><span>Castries · Soufrière</span></li><li><span>Grenada</span><span>St George's · Carriacou</span></li></ul></div>
+      <div class="branch"><h4>Experience page</h4><span class="url">/st-lucia/soufriere/pitons-private-catamaran</span>
+        <ul><li><span>Tier toggle</span><span>Shared · Small · Private</span></li><li><span>Host / captain profile</span><span>/hosts/[name]</span></li><li><span>Pickup finder</span><span>Resort · ship · meeting point</span></li><li><span>Reviews</span><span>Verified only</span></li><li><span>Pair it with</span><span>3 on the same island</span></li></ul>
+        <h4 style="margin-top:22px">Checkout</h4><span class="url">/book/[id]/details → /pay → /confirmed</span>
+        <ul><li><span>Guest checkout</span><span>No account</span></li><li><span>2 screens + confirmation</span><span>Target under 90 seconds</span></li></ul></div>
+      <div class="branch"><h4>Ways to discover</h4><span class="url">/collections/[slug] · /cruise/[port]</span>
+        <ul><li><span>N° 01 On the water</span><span>Collection</span></li><li><span>N° 02 Private access</span><span>Collection</span></li><li><span>N° 03 Golden hour</span><span>Collection</span></li><li><span>N° 04 Rum &amp; table</span><span>Collection</span></li><li><span>N° 05 Rainforest</span><span>Collection</span></li><li><span>N° 06 Honeymoon</span><span>Collection</span></li><li><span>Cruise days</span><span>By port and ship date</span></li><li><span>Private &amp; Bespoke</span><span>Curator request</span></li><li><span>Journal</span><span>Guides for search traffic</span></li></ul></div>
+      <div class="branch"><h4>Trust &amp; account</h4><span class="url">/standard · /account · /help</span>
+        <ul><li><span>The Unik Standard</span><span>How we vet operators</span></li><li><span>Our curators</span><span>Real faces</span></li><li><span>Back-to-Ship Promise</span><span>Policy page</span></li><li><span>Weather &amp; cancellation</span><span>Policy page</span></li><li><span>My trips</span><span>Tickets, pickup, chat</span></li><li><span>Saved</span><span>Email-only login</span></li><li><span>Gift an experience</span><span>Gift card</span></li><li><span>Partner with us</span><span>Operator application</span></li></ul></div>
+    </div>
+    <div class="tree" style="margin-top:2px">
+      <div class="branch future"><h4>Stays</h4><span class="url">/stays/ · phase 3</span><ul><li><span>Hotels with Unik perks</span><span>Virtuoso model</span></li></ul></div>
+      <div class="branch future"><h4>Transfers</h4><span class="url">/transfers/ · phase 2</span><ul><li><span>Airport ↔ resort</span><span>First upsell</span></li></ul></div>
+      <div class="branch future"><h4>Villas &amp; yachts</h4><span class="url">/villas/ · phase 3</span><ul><li><span>Multi-day charters</span><span>Through a curator</span></li></ul></div>
+      <div class="branch future"><h4>Journeys</h4><span class="url">/journeys/ · phase 3</span><ul><li><span>Island-hopping packages</span><span>MBJ ✈ UVF</span></li></ul></div>
+    </div>
+
+    <div class="rules">
+      <div><p class="sub">Rule 1 · Flat and short</p><p>No page is more than 3 taps from the Reserve button. Destination and collection pages link straight to experiences; there are no sub-category pages in between.</p></div>
+      <div><p class="sub">Rule 2 · URLs that bring search traffic</p><p>Island, region and experience go in the URL (/st-lucia/soufriere/…) so each page ranks for searches like "private catamaran St Lucia". Pages are rendered on the server, not by scripts, so search engines can read them (Virtuoso's pages are script-only).</p></div>
+      <div><p class="sub">Rule 3 · Space for more products</p><p>Search, the cart and My Trips can handle more than one product type from day one. A hotel or transfer can then join the same checkout later.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 JOURNEY ===================== -->
+<section class="sheet" id="journey" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sheet-head">
+      <div><span class="eyebrow mono">Sheet 03 · Customer journey</span><h2>Answer the fear <em>at every stage.</em></h2></div>
+      <p>A tour is bought from strangers, in a foreign place, on a short holiday. At every stage the guest has one worry that stops the booking. Each page's job is to answer that worry before the guest asks.</p>
+    </div>
+
+    <h3 class="block">Three buyers, three paths</h3>
+    <div class="personas">
+      <div class="persona"><span class="mono muted">Persona A · the planner</span><h4>The Honeymooners</h4>
+        <dl><dt>When</dt><dd>1–3 months before the trip</dd><dt>Device</dt><dd>Browse on a phone, book on a laptop</dd><dt>Buys</dt><dd>Private, high value, 2–4 experiences</dd><dt>Fear</dt><dd>"Will it really be as special as it looks?"</dd><dt>Wins it</dt><dd>Host profiles, photo itinerary, "Save to my trip", a curator on WhatsApp</dd></dl></div>
+      <div class="persona"><span class="mono muted">Persona B · already there</span><h4>The Resort Family</h4>
+        <dl><dt>When</dt><dd>At the resort, 0–3 days ahead</dd><dt>Device</dt><dd>Phone only</dd><dt>Buys</dt><dd>Small group or private, age-friendly</dd><dt>Fear</dt><dd>"Is it safe, is pickup included, is it right for our kids?"</dd><dt>Wins it</dt><dd>"Available tomorrow", resort search, age and safety info, Apple Pay</dd></dl></div>
+      <div class="persona"><span class="mono muted">Persona C · a fixed window</span><h4>The Cruise Couple</h4>
+        <dl><dt>When</dt><dd>1–4 weeks before, or on the morning of the port day</dd><dt>Device</dt><dd>Phone</dd><dt>Buys</dt><dd>4–6h experiences near the port</dd><dt>Fear</dt><dd>"What if we miss the ship?"</dd><dt>Wins it</dt><dd>Ship and port picker, Back-to-Ship Promise, pickup at the pier</dd></dl></div>
+    </div>
+
+    <h3 class="block">Journey map</h3>
+    <div class="scroll">
+      <table class="journey">
+        <thead><tr><th>Stage</th><th>The guest thinks…</th><th>The hidden fear</th><th>Unik's answer</th><th>Page / channel</th><th>Metric</th></tr></thead>
+        <tbody>
+          <tr><th>1 · Dream</th><td>"What is there to do in St Lucia beyond the resort?"</td><td class="fear">"It's all tourist traps."</td><td class="ans">Editorial guides and Instagram with a clear point of view: <b>"St Lucia, after the day boats leave."</b></td><td>Journal, Instagram, Google</td><td>New visitors from search</td></tr>
+          <tr><th>2 · Discover</th><td>"Show me the best, not everything."</td><td class="fear">"I'll waste hours comparing."</td><td class="ans"><b>8–15 hand-picked experiences per island</b>, search by feeling, collections</td><td>Home, Destination, Collection</td><td>Clicks through to a tour page</td></tr>
+          <tr><th>3 · Decide</th><td>"Is this worth $390?"</td><td class="fear">"Hidden costs. Bad guide. Rain."</td><td class="ans"><b>All-in price</b>, host credentials, verified reviews with sub-scores, weather policy, "pay nothing today"</td><td>Experience page</td><td>Availability checks</td></tr>
+          <tr><th>3b · Not yet</th><td>"Let me ask my partner."</td><td class="fear">"I'll lose it and forget."</td><td class="ans"><b>Save to my trip</b> with email only, or a WhatsApp curator who replies within 10 minutes</td><td>Save, WhatsApp</td><td>Leads captured</td></tr>
+          <tr><th>4 · Book</th><td>"Quick. No account."</td><td class="fear">"Is this site legit? Will I be charged twice?"</td><td class="ans">2 screens, guest checkout, Apple Pay / Google Pay, security badges, total always visible</td><td>Checkout</td><td>Checkout completion</td></tr>
+          <tr><th>5 · Prepare</th><td>"What do I bring? Where do we meet?"</td><td class="fear">"Nobody will show up."</td><td class="ans">Instant confirmation, a note 72h before (what to bring, weather), a WhatsApp message 24h before with the driver's name and a pickup pin</td><td>Email, WhatsApp, My Trips</td><td>Cancellations, support tickets</td></tr>
+          <tr><th>6 · Experience</th><td>"Make it special."</td><td class="fear">"It feels like a mass tour."</td><td class="ans">A privilege on arrival (welcome drink, towel, photo), the host greets guests by name, and a surprise at the end for the <b>peak-end</b> effect</td><td>Operator standards</td><td>Satisfaction score</td></tr>
+          <tr><th>7 · Share &amp; return</th><td>"That was the best day of the trip."</td><td class="fear">—</td><td class="ans">Photos sent the next day, a review request with sub-scores, a pick for the next island, a credit for referring a friend</td><td>Email, WhatsApp</td><td>Review rate, repeat bookings</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 FLOWS ===================== -->
+<section class="sheet" id="flows" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sheet-head">
+      <div><span class="eyebrow mono">Sheet 04 · Sales flows</span><h2>Three roads <em>to one Reserve button.</em></h2></div>
+      <p>Each persona gets the shortest path that fits them. Every flow ends in the same 2-screen checkout, and every flow has a fallback, so a visitor who isn't ready to book still leaves an email or a WhatsApp number.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-head"><h4>Flow A · <em>Book now</em></h4><span class="mono muted">Persona A · desktop + mobile · target 3 steps after the tour page</span></div>
+      <div class="chain">
+        <div class="step"><span class="k">Enter</span><b>Google / Instagram / Journal</b><span class="d">Lands directly on an experience page</span></div><div class="arrow">→</div>
+        <div class="step key"><span class="k">Decide</span><b>Experience page</b><span class="d">Tier toggle · time slots · all-in total · "Pay nothing today"</span></div><div class="arrow">→</div>
+        <div class="step"><span class="k">Screen 1</span><b>Details + pickup</b><span class="d">Name, email, WhatsApp number, resort search</span></div><div class="arrow">→</div>
+        <div class="step"><span class="k">Screen 2</span><b>Pay</b><span class="d">Apple Pay / Google Pay / card · pay now or pay 72h before</span></div><div class="arrow">→</div>
+        <div class="step win"><span class="k">Won</span><b>Confirmed</b><span class="d">Mobile ticket, add to calendar, WhatsApp thread opens</span></div>
+      </div>
+      <div class="branchrow">
+        <div><b>Leaves at checkout →</b> After 1h, an email: "Your date is held for 24h." Then one WhatsApp message, only if the guest opted in.</div>
+        <div><b>Hesitates on price →</b> Show the Small group tier next to Private. The Private price acts as the anchor.</div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-head"><h4>Flow B · <em>Not yet</em> (the lead engine)</h4><span class="mono muted">Persona A · weeks before · high value</span></div>
+      <div class="chain">
+        <div class="step"><span class="k">Enter</span><b>Destination / Collection</b><span class="d">Browses 3–5 experiences</span></div><div class="arrow">→</div>
+        <div class="step key"><span class="k">Capture</span><b>Save to my trip</b><span class="d">Email only, no password. Or: "Get the St Lucia shortlist"</span></div><div class="arrow">→</div>
+        <div class="step"><span class="k">Nurture</span><b>Email +24h</b><span class="d">"Your St Lucia shortlist", with dates matched to their trip</span></div><div class="arrow">→</div>
+        <div class="step key"><span class="k">Human</span><b>Curator on WhatsApp</b><span class="d">Asks for budget and dates (Black Tomato style) and builds a 3-day plan</span></div><div class="arrow">→</div>
+        <div class="step win"><span class="k">Won</span><b>One-link payment</b><span class="d">A curated itinerary paid in one checkout</span></div>
+      </div>
+      <div class="branchrow">
+        <div><b>No reply after 7 days →</b> One last email with a new idea for the same island. Then stop.</div>
+        <div><b>Group of 10+ or budget of $5k+ →</b> Goes straight to a senior curator (Private &amp; Bespoke).</div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-head"><h4>Flow C · <em>Today / tomorrow</em></h4><span class="mono muted">Personas B + C · mobile only · target under 60 seconds</span></div>
+      <div class="chain">
+        <div class="step"><span class="k">Enter</span><b>QR at resort / Instagram / "near me"</b><span class="d">Opens with the island already known</span></div><div class="arrow">→</div>
+        <div class="step key"><span class="k">Filter</span><b>"I'm on a cruise"</b><span class="d">Choose ship + port date → only experiences that fit the ship's hours</span></div><div class="arrow">→</div>
+        <div class="step"><span class="k">Or</span><b>"Available tomorrow"</b><span class="d">Resort already known → pickup shown automatically</span></div><div class="arrow">→</div>
+        <div class="step"><span class="k">1 tap</span><b>Apple Pay</b><span class="d">Details filled in by the wallet</span></div><div class="arrow">→</div>
+        <div class="step win"><span class="k">Won</span><b>Ticket + pickup pin</b><span class="d">Back-to-Ship Promise on the ticket</span></div>
+      </div>
+    </div>
+
+    <h3 class="block">The checkout, screen by screen</h3>
+    <div class="checkout">
+      <div class="co"><span class="mono where">On the experience page</span><h5>0 · Choose</h5><ul><li>Tier: Shared / Small group / Private</li><li>Date, with time slots visible (not an empty calendar)</li><li>Guests: adults / children</li><li>All-in total updates live</li><li>Button: <b>Reserve</b></li></ul></div>
+      <div class="co"><span class="mono where">Screen 1 of 2</span><h5>1 · You &amp; pickup</h5><ul><li>Full name, email</li><li>WhatsApp number (country code set automatically)</li><li>Pickup: resort search / ship + port / meeting point</li><li>Special requests (optional, collapsed)</li><li>Only 4 required fields, no account needed</li></ul></div>
+      <div class="co"><span class="mono where">Screen 2 of 2</span><h5>2 · Extras &amp; pay</h5><ul><li>Apple Pay / Google Pay at the top, then card or PayPal</li><li>Toggle: <b>Pay nothing today</b> / Pay now</li><li>Up to 2 extras: photographer, champagne</li><li>Summary: all-in price, "no tax or tip added later"</li><li>Button: <b>Confirm reservation</b></li></ul></div>
+      <div class="co"><span class="mono where">Confirmation</span><h5>3 · It's yours</h5><ul><li>Mobile ticket + wallet pass</li><li>Add to calendar</li><li>WhatsApp thread with the curator starts</li><li>Offer: "Create an account" with one tap (magic link)</li><li>A bronze moment (the "yours" color)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 BLUEPRINTS ===================== -->
+<section class="sheet" id="blueprints" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sheet-head">
+      <div><span class="eyebrow mono">Sheet 05 · Page blueprints</span><h2>Sections in the order <em>the guest needs them.</em></h2></div>
+      <p>These are low-detail layouts of the four pages that bring in the money. The numbers show order from top to bottom, and each note explains why a section sits where it does and which site it borrows from.</p>
+    </div>
+
+    <h3 class="block">Home · desktop</h3>
+    <div class="bp-grid">
+      <div class="wire">
+        <div class="wb dark"><span>Header · Destinations · Collections · Private · Cruise days · WhatsApp</span><span class="no">1</span></div>
+        <div class="wb dark tall"><span><b style="font-family:var(--serif);font-size:22px;font-weight:400">Beyond the resort.</b><br>Island · Date · Guests · [I'm on a cruise] → Discover</span><span class="no">2</span></div>
+        <div class="wb"><span>All-in prices · Free cancellation · Resort &amp; port pickup · Curator on WhatsApp</span><span class="no">3</span></div>
+        <div class="wb mid"><span>9 islands · photo · from $ · no. of experiences</span><span class="no">4</span></div>
+        <div class="wb"><span class="row">How do you want to feel? <span class="chip">Free</span><span class="chip">Pampered</span><span class="chip">Curious</span><span class="chip">Wild</span> + month</span><span class="no">5</span></div>
+        <div class="wb mid"><span>Collections N° 01 – 06</span><span class="no">6</span></div>
+        <div class="wb mid"><span>Featured experiences · Private / Group prices on each card</span><span class="no">7</span></div>
+        <div class="wb"><span>The Unik Standard · how we choose</span><span class="no">8</span></div>
+        <div class="wb"><span>Verified reviews + press</span><span class="no">9</span></div>
+        <div class="wb hl"><span>Meet your curators → WhatsApp</span><span class="no">10</span></div>
+        <div class="wb"><span>Journal · island guides</span><span class="no">11</span></div>
+        <div class="wb hl"><span>"Get the St Lucia shortlist" · email</span><span class="no">12</span></div>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="no">2</span><span><b>Search in the hero, with a cruise option.</b> Cruise guests, whose fear is a fixed time window, get their own path from the very first screen.<span class="src">From Viator's hero search · cruise switch is new</span></span></div>
+        <div class="note"><span class="no">3</span><span><b>The trust strip goes above the destinations.</b> It answers the four biggest fears before the guest scrolls.<span class="src">From Island Routes and Viator's "Why book with us"</span></span></div>
+        <div class="note"><span class="no">4</span><span><b>Islands before anything else.</b> Most visitors already know where they're going, so the fastest way in comes first.<span class="src">From Island Routes' island grid</span></span></div>
+        <div class="note"><span class="no">5</span><span><b>Search by feeling.</b> For guests who are still dreaming, this makes Unik feel like a luxury brand, not a catalog.<span class="src">From Black Tomato's Feelings Engine</span></span></div>
+        <div class="note"><span class="no">7</span><span><b>Two prices on every card.</b> Showing Private next to Small group anchors the price and lifts the average order.<span class="src">From Context Travel's cards</span></span></div>
+        <div class="note"><span class="no">8</span><span><b>Show how we choose.</b> Explaining how operators are vetted is what separates curation from a listing.<span class="src">From Virtuoso's exclusivity message</span></span></div>
+        <div class="note"><span class="no">10</span><span><b>Real faces as curators.</b> This is the lead engine for planners and bespoke requests.<span class="src">Gap: only Caribbean Girl offers WhatsApp</span></span></div>
+        <div class="note"><span class="no">12</span><span><b>Free, useful content in exchange for an email.</b> It captures visitors who aren't ready and starts Flow B.<span class="src">Principle: reciprocity</span></span></div>
+      </div>
+    </div>
+
+    <h3 class="block">Experience page · desktop</h3>
+    <div class="bp-grid">
+      <div class="wire">
+        <div class="wb"><span>St Lucia › Soufrière · <b>Private catamaran beneath the Pitons</b> · 4.96 (318) · "Only your group"</span><span class="no">1</span></div>
+        <div class="wb dark tall"><span>Gallery: black &amp; white hero + color gallery · Save · Share</span><span class="no">2</span></div>
+        <div class="split">
+          <div class="col">
+            <div class="wb"><span>4h · Up to 8 · Resort pickup · English/Spanish · Free cancellation</span><span class="no">3</span></div>
+            <div class="wb"><span>“One guest quote” — Sarah, verified, Aug 2026</span><span class="no">4</span></div>
+            <div class="wb mid"><span>The moment · editorial description</span><span class="no">5</span></div>
+            <div class="wb"><span>Your captain · photo · 22 years · 4.98</span><span class="no">6</span></div>
+            <div class="wb mid"><span>Itinerary · numbered steps with photos</span><span class="no">7</span></div>
+            <div class="wb hl"><span>All-in price breakdown · Unik Privileges</span><span class="no">8</span></div>
+            <div class="wb"><span>Pickup &amp; cruise · resort search · Back-to-Ship Promise</span><span class="no">9</span></div>
+            <div class="wb"><span>Things to know · weather · what to bring · not recommended for</span><span class="no">10</span></div>
+            <div class="wb mid"><span>Reviews · Privacy · Host · Vessel · Value</span><span class="no">11</span></div>
+            <div class="wb"><span>FAQ · Pair it with (3 on the same island)</span><span class="no">12</span></div>
+          </div>
+          <div class="widget">
+            <div class="tier"><span>Shared<br>$140</span><span>Small<br>$220</span><span class="on">Private<br>$390</span></div>
+            <div class="f"><span>Sat 14 Nov</span><span>▾</span></div>
+            <div class="f"><span>14:00 · 16:30</span><span>slots</span></div>
+            <div class="f"><span>2 adults</span><span>▾</span></div>
+            <div class="f" style="border-color:var(--obsidian)"><b>Total, all-in</b><b>$780</b></div>
+            <div class="cta">Reserve</div>
+            <div class="fine">Pay nothing today · Free cancellation until 72h before · Weather refund</div>
+            <div class="fine" style="color:var(--obsidian)">✆ Ask a curator · usually replies in 5 min</div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="no">1</span><span><b>Rating and "only your group" right in the title area.</b> Proof and privacy at first glance.<span class="src">From Viator's "Recommended by 99%"</span></span></div>
+        <div class="note"><span class="no">3</span><span><b>A key facts line</b> with duration, size, pickup, language and cancellation, like a card's feature line.<span class="src">From GetYourGuide</span></span></div>
+        <div class="note"><span class="no">4</span><span><b>One real review above the fold.</b> It is more believable than any marketing copy.<span class="src">From Airbnb and GetYourGuide</span></span></div>
+        <div class="note"><span class="no">6</span><span><b>The host is the product.</b> A photo, years of experience and their own rating build trust.<span class="src">From Context Travel and Airbnb</span></span></div>
+        <div class="note"><span class="no">8</span><span><b>The price broken down and a Privileges block.</b> It shows "no tax or tip added later" and the perks only Unik includes.<span class="src">From Virtuoso's amenities · fixes Caribbean Girl's added fees</span></span></div>
+        <div class="note"><span class="no">9</span><span><b>A pickup and cruise block.</b> It answers the fear specific to the Caribbean.<span class="src">From Caribbean Girl + Viator's shore-excursion guarantee</span></span></div>
+        <div class="note"><span class="no">11</span><span><b>Review sub-scores that match the brand</b>: Privacy, Host, Vessel, Value.<span class="src">From GetYourGuide's sub-scores</span></span></div>
+        <div class="note"><span class="no">W</span><span><b>A booking box that stays in view</b>, with the tier toggle, real time slots and an all-in total. There is <b>no sponsored carousel</b> anywhere near it.<span class="src">Context toggle + Airbnb time slots · avoids Viator's paid placements</span></span></div>
+      </div>
+    </div>
+
+    <h3 class="block">Mobile · experience page, checkout, cruise mode</h3>
+    <div class="phones">
+      <div>
+        <div class="phone"><div class="scr">
+          <div class="wb dark" style="min-height:110px;align-items:end"><span>Gallery · 1/12</span></div>
+          <div class="wb"><span><b>Private catamaran beneath the Pitons</b><br>4.96 · 318 verified</span></div>
+          <div class="wb"><span>4h · up to 8 · pickup · free cancellation</span></div>
+          <div class="wb"><span>“One guest quote”</span></div>
+          <div class="wb"><span>Your captain</span></div>
+          <div class="wb"><span>Itinerary</span></div>
+          <div class="wb"><span>Pickup &amp; cruise</span></div>
+        </div><div class="bar"><span>From <b>$390</b> pp<br><small style="color:var(--ash)">All-in</small></span><span style="display:flex;gap:8px;align-items:center"><span>✆</span><span class="b">Check dates</span></span></div></div>
+        <p class="phone-cap mono">Bottom bar always visible: price + WhatsApp + CTA</p>
+      </div>
+      <div>
+        <div class="phone"><div class="scr">
+          <div class="wb"><span class="mono">Step 1 of 2</span><span>Summary ▾</span></div>
+          <div class="wb"><span>Full name</span></div>
+          <div class="wb"><span>Email</span></div>
+          <div class="wb"><span>+1 · WhatsApp number</span></div>
+          <div class="wb hl"><span>Pickup: <b>Sugar Beach, a Viceroy Resort</b> ✓</span></div>
+          <div class="wb" style="color:var(--graphite)"><span>+ Special requests</span></div>
+          <div class="apay"> Pay</div>
+          <div class="wb" style="justify-content:center"><span>or continue with card</span></div>
+          <div class="wb" style="background:transparent;border:0;color:var(--graphite)"><span>Pay nothing today · All-in $780</span></div>
+        </div><div class="bar"><span>Total <b>$780</b></span><span class="b">Continue</span></div></div>
+        <p class="phone-cap mono">Wallet pay is offered on screen 1 to skip screen 2</p>
+      </div>
+      <div>
+        <div class="phone"><div class="scr">
+          <div class="wb dark"><span>I'm on a cruise</span></div>
+          <div class="wb"><span>Ship: <b>Celebrity Beyond</b></span></div>
+          <div class="wb"><span>Port: <b>Castries · Tue 17 Nov</b></span></div>
+          <div class="wb"><span class="mono">Ship docked 08:00 – 17:30</span></div>
+          <div class="wb hl"><span><b>Pitons by private boat</b><br>09:00–13:30 · Back-to-Ship ✓</span></div>
+          <div class="wb hl"><span><b>Rainforest &amp; rum</b><br>09:30–14:00 · Back-to-Ship ✓</span></div>
+          <div class="wb" style="opacity:.45"><span>Sunset sail · after sailing ✕</span></div>
+        </div><div class="bar"><span>2 fit your day</span><span class="b">View</span></div></div>
+        <p class="phone-cap mono">Only experiences that fit the ship's hours are bookable</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 MEASURE ===================== -->
+<section class="sheet" id="measure" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sheet-head">
+      <div><span class="eyebrow mono">Sheet 06 · Measure &amp; launch</span><h2>What to track, <em>what to test, what to build first.</em></h2></div>
+      <p>The funnel figures are starting targets for Unik to adjust with real data after launch. They are not industry benchmarks. The point is to measure every step, so you know which page is losing sales.</p>
+    </div>
+
+    <h3 class="block">Booking funnel · starting targets</h3>
+    <div class="funnel">
+      <div class="fn"><div class="lbl"><b>Visits</b><span>All sessions</span></div><div class="barw"><i style="width:100%"></i></div><div class="v">100%</div></div>
+      <div class="fn"><div class="lbl"><b>Experience page view</b><span>Home, destination, collection</span></div><div class="barw"><i style="width:45%"></i></div><div class="v">45%</div></div>
+      <div class="fn"><div class="lbl"><b>Checks availability</b><span>Date or tier selected</span></div><div class="barw"><i style="width:14%"></i></div><div class="v">14%</div></div>
+      <div class="fn"><div class="lbl"><b>Starts checkout</b><span>Pressed Reserve</span></div><div class="barw"><i style="width:6%"></i></div><div class="v">6%</div></div>
+      <div class="fn"><div class="lbl"><b>Booking confirmed</b><span>Paid or reserved</span></div><div class="barw"><i class="b" style="width:3%"></i></div><div class="v">3%</div></div>
+      <div class="fn"><div class="lbl"><b>+ Lead captured</b><span>Saved trip or WhatsApp</span></div><div class="barw"><i class="b" style="width:5%;opacity:.55"></i></div><div class="v">5%</div></div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:13px">Other numbers to watch: curator first-reply time (under 10 min), share of WhatsApp chats that become bookings, average order value (share of Private tier), review rate after the trip, and repeat or second-island bookings.</p>
+
+    <h3 class="block">Automated messages</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Trigger</th><th>Channel</th><th>When</th><th>Message</th></tr></thead>
+        <tbody>
+          <tr><td>Saved a trip</td><td>Email</td><td>+24h</td><td>"Your St Lucia shortlist", with availability for their dates</td></tr>
+          <tr><td>Left the checkout</td><td>Email → WhatsApp (if opted in)</td><td>+1h / +24h</td><td>"We're holding your date for 24h"</td></tr>
+          <tr><td>Booked</td><td>Email + wallet pass + WhatsApp</td><td>Instantly</td><td>Ticket, pickup details, curator introduction</td></tr>
+          <tr><td>Before the experience</td><td>Email</td><td>−72h</td><td>What to bring, dress code, weather outlook; payment taken if "pay later"</td></tr>
+          <tr><td>Day before</td><td>WhatsApp</td><td>−24h</td><td>Driver's name, vehicle, pickup pin</td></tr>
+          <tr><td>After the experience</td><td>WhatsApp → email</td><td>+18h</td><td>Photos + a review request with sub-scores</td></tr>
+          <tr><td>Still on the island</td><td>WhatsApp</td><td>+2 days, if they're still there</td><td>One personal suggestion from the curator</td></tr>
+          <tr><td>Back home</td><td>Email</td><td>+30 days</td><td>"Your next island" + a credit for referring a friend</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="block">A/B tests to run first</h3>
+    <div class="scroll">
+      <table class="tests">
+        <thead><tr><th>#</th><th>Test</th><th>Hypothesis</th><th>Metric</th></tr></thead>
+        <tbody>
+          <tr><td>T1</td><td>Default tier: Private vs. Small group</td><td>Opening on Private anchors the price and raises the average order</td><td>Revenue per visitor</td></tr>
+          <tr><td>T2</td><td>"Pay nothing today" on vs. off</td><td>Removing today's charge lifts bookings of expensive tours</td><td>Checkout completion</td></tr>
+          <tr><td>T3</td><td>WhatsApp button in the booking box vs. only in the footer</td><td>A human nearby reduces hesitation</td><td>Leads + bookings</td></tr>
+          <tr><td>T4</td><td>Price per guest vs. per group on private tours</td><td>Per guest looks lower; per group feels more exclusive</td><td>Availability checks</td></tr>
+          <tr><td>T5</td><td>Black-and-white hero vs. color hero</td><td>Tests the brand choice against booking results</td><td>Tour page clicks</td></tr>
+          <tr><td>T6</td><td>Pop-up for the "shortlist" vs. inline block</td><td>Inline captures fewer leads but better quality ones</td><td>Leads → bookings</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="block">Build order</h3>
+    <div class="phase">
+      <div class="now"><span class="mono">Phase 1 · launch</span><h4>Sell tours</h4><ul><li>Home, 9 destination pages, experience page, 2-screen checkout</li><li>Tier toggle, all-in prices, pay later, Apple Pay / Google Pay</li><li>WhatsApp curator + "Save to my trip"</li><li>Cruise mode for the main ports</li><li>Emails and messages: confirmation, −72h, −24h, review</li></ul></div>
+      <div><span class="mono muted">Phase 2</span><h4>Grow &amp; keep</h4><ul><li>Collections + search by feeling</li><li>Journal / search content per island</li><li>Airport transfers as the first extra product</li><li>Account, referrals, gift cards</li><li>Review sub-scores, guest photos</li></ul></div>
+      <div><span class="mono muted">Phase 3</span><h4>Full travel</h4><ul><li>Hotels with Unik Privileges (Virtuoso model)</li><li>Villas and multi-day yacht charters</li><li>Island-hopping journeys (MBJ ✈ UVF)</li><li>App or wallet pass for repeat guests</li></ul></div>
+    </div>
+    <p class="muted" style="margin-top:18px;font-size:13px">Booking system: rather than building bookings from scratch, look at tour reservation systems such as Bókun, Rezdy, FareHarbor or Peek. They handle availability, operator calendars and resellers, and let the Unik front end focus on design and selling. Compare their fees, support for multiple product types, and whether they allow a fully custom checkout.</p>
+
+    <div class="sources">
+      <span class="mono">Sources checked live on 29 Sept 2026 (details not confirmed live are marked as unverified in the matrix)</span>
+      <a href="https://www.virtuoso.com/travel/luxury-tours">virtuoso.com/travel/luxury-tours</a>
+      <a href="https://www.blacktomato.com/destinations/caribbean/">blacktomato.com/destinations/caribbean</a>
+      <a href="https://www.contexttravel.com/cities/rome/tours/private-colosseum-guided-tour">contexttravel.com · private Colosseum tour</a>
+      <a href="https://www.airbnb.com/experiences">airbnb.com/experiences</a>
+      <a href="https://www.viator.com/tours/St-Lucia/Private-Luxury-Catamaran-Cruise-St-Lucia/d38-9298P14">viator.com · private luxury catamaran St Lucia</a>
+      <a href="https://agentcenter.viator.com/worry-free-shore-excursions/">agentcenter.viator.com · worry-free shore excursions</a>
+      <a href="https://www.getyourguide.com/soufriere-quarter-saint-lucia-l164402/st-lucia-sea-and-land-excursion-t649172/">getyourguide.com · St Lucia sea and land excursion</a>
+      <a href="https://www.islandroutes.com/caribbean-tours/st-lucia">islandroutes.com/caribbean-tours/st-lucia</a>
+      <a href="https://caribbeangirlluxurycharters.com/">caribbeangirlluxurycharters.com</a>
+      <a href="https://www.chukka.com/jamaica">chukka.com/jamaica</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap mono"><span>Unik Travel · Platform blueprint v0.1</span><span>Draft for review</span></div></footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var sheets=[].slice.call(document.querySelectorAll('.sheet'));
+  function show(id,scroll){
+    if(!document.getElementById(id)) id='benchmark';
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.sheet===id?'true':'false')});
+    sheets.forEach(function(s){s.hidden=s.id!==id});
+    try{localStorage.setItem('unik-sheet',id)}catch(e){}
+    if(scroll){var top=document.querySelector('.tabs').offsetTop;window.scrollTo({top:top,behavior:'auto'})}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.sheet,true);try{history.replaceState(null,'','#'+t.dataset.sheet)}catch(e){}})});
+  var start=(location.hash||'').slice(1);
+  if(!start){try{start=localStorage.getItem('unik-sheet')||''}catch(e){}}
+  show(start||'benchmark',false);
+})();
+</script>

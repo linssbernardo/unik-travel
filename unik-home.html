@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unik Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Unik Travel — Home v1. Deliberate single look (black & white), painted explicitly. */
+:root{
+  --obsidian:#0C0B0A; --ink:#161513; --graphite:#6B6862; --ash:#A7A39C; --mist:#DCD9D3;
+  --bone:#F3F2EF; --white:#FFFFFF; --sand:#E4D6BD; --bronze:#B0875A; --bronze-ink:#7A5A36;
+  --serif:"Bodoni Moda","Didot","Bodoni 72","Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gutter:clamp(16px,4vw,56px); --max:1360px;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--white);color:var(--obsidian);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.label{font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-variation-settings:"wdth" 125;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:18px 28px;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-dark{background:var(--obsidian);color:var(--white)}
+.btn-dark:hover{background:var(--bronze);color:var(--obsidian)}
+.btn-light{background:var(--white);color:var(--obsidian)}
+.btn-light:hover{background:var(--sand)}
+.btn-line{border-color:currentColor;background:transparent}
+.link{border-bottom:1px solid var(--bronze);padding-bottom:3px;font-variation-settings:"wdth" 125;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+
+/* ---------- Header ---------- */
+.hdr{position:absolute;inset:0 0 auto 0;z-index:40;color:var(--white)}
+.hdr .wrap{display:flex;align-items:center;gap:36px;height:84px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:34px;color:var(--sand)}
+.brand span{font-family:var(--serif);font-size:20px;letter-spacing:.42em;font-weight:500}
+.hdr nav{display:flex;gap:28px;font-size:14px}
+.hdr nav a{opacity:.82;transition:opacity .2s}
+.hdr nav a:hover{opacity:1}
+.hdr .util{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14px}
+.hdr .util a{opacity:.82}
+.wa-pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.45);padding:9px 16px;border-radius:999px;opacity:1!important}
+.wa-pill:hover{border-color:var(--white)}
+.wa-dot{width:7px;height:7px;border-radius:50%;background:var(--sand)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--obsidian);color:var(--white);overflow:hidden;padding-top:84px}
+.hero .bg{position:absolute;inset:0}
+.hero .bg svg{width:100%;height:100%;display:block}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.55) 0%,rgba(12,11,10,.05) 35%,rgba(12,11,10,.1) 60%,rgba(12,11,10,.85) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.28;mix-blend-mode:overlay;pointer-events:none}
+.hero .inner{position:relative;z-index:2;padding-block:clamp(56px,9vw,120px) 40px;display:grid;gap:clamp(28px,4vw,44px)}
+.hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(255,255,255,.72)}
+.hero h1{font-family:var(--serif);font-size:clamp(64px,12vw,188px);line-height:.86;letter-spacing:-.035em;max-width:11ch}
+.hero h1 em{font-style:italic;color:var(--sand)}
+.hero .lede{font-size:clamp(17px,1.5vw,20px);max-width:48ch;color:rgba(255,255,255,.85)}
+
+/* Search */
+.search-wrap{display:grid;gap:12px}
+.mode{display:flex;gap:4px;background:rgba(12,11,10,.55);backdrop-filter:blur(8px);padding:4px;width:max-content;max-width:100%;border-radius:999px}
+.mode button{background:transparent;border:0;color:rgba(255,255,255,.75);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500}
+.mode button[aria-pressed="true"]{background:var(--white);color:var(--obsidian)}
+.search{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) auto;background:var(--white);color:var(--obsidian)}
+.search .fld{display:grid;gap:4px;padding:16px 22px;border-right:1px solid var(--mist);min-width:0}
+.search .fld span{color:var(--graphite)}
+.search select,.search input{border:0;background:transparent;padding:0;font-size:16px;font-weight:500;width:100%;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;min-width:0}
+.search .btn{height:100%}
+.search-note{color:rgba(255,255,255,.7);font-size:13px}
+
+/* Trust strip */
+.trust{background:var(--obsidian);color:var(--bone);border-top:1px solid rgba(243,242,239,.14)}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trust li{padding:22px 20px 22px 0;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.trust li + li{padding-left:20px;border-left:1px solid rgba(243,242,239,.14)}
+.trust b{display:block;font-weight:600;color:var(--white)}
+.trust span.s{color:var(--ash);font-size:13px}
+.trust .ic{width:24px;height:24px;color:var(--sand)}
+
+/* Section scaffolding */
+.sec{padding-block:clamp(72px,9vw,128px)}
+.sec.bone{background:var(--bone)}
+.sec.dark{background:var(--obsidian);color:var(--bone)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.head .eb{display:block;color:var(--graphite);margin-bottom:14px}
+.sec.dark .head .eb{color:var(--ash)}
+.head h2{font-family:var(--serif);font-size:clamp(40px,5.4vw,78px);line-height:.98;letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
+.head h2 em{font-style:italic}
+.head p{max-width:42ch;color:#3b3935}
+.sec.dark .head p{color:var(--ash)}
+
+/* Destinations */
+.dest-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;background:var(--white)}
+.dest{position:relative;overflow:hidden;background:var(--ink);color:var(--white);aspect-ratio:4/5;grid-column:span 3;display:block}
+.dest.w{grid-column:span 6;aspect-ratio:8/5}
+.dest svg.sc{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.dest:hover svg.sc{transform:scale(1.05)}
+.dest::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,0) 45%,rgba(12,11,10,.8));z-index:1}
+.dest::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.3;mix-blend-mode:overlay;z-index:1}
+.dest .t{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:6px}
+.dest .nm{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);line-height:1}
+.dest .row{display:flex;justify-content:space-between;gap:10px;color:rgba(255,255,255,.78)}
+.dest .co{position:absolute;top:14px;left:18px;z-index:2;color:rgba(255,255,255,.7)}
+.dest.dim .co,.dest.dim .t{color:var(--obsidian)}
+.dest.dim::before{background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.75))}
+.dest.dim .row{color:#3b3935}
+
+/* Feeling finder */
+.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:end}
+.finder h2{font-family:var(--serif);font-size:clamp(40px,5.4vw,78px);line-height:.98;letter-spacing:-.025em}
+.finder h2 em{font-style:italic;color:var(--sand)}
+.feel{display:flex;flex-wrap:wrap;gap:10px}
+.feel button{border:1px solid rgba(243,242,239,.35);background:transparent;color:var(--bone);border-radius:999px;padding:14px 22px;cursor:pointer;display:grid;text-align:left;gap:2px;transition:border-color .2s,background .2s}
+.feel button b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1}
+.feel button small{font-size:12px;color:var(--ash)}
+.feel button:hover{border-color:var(--bone)}
+.feel button[aria-pressed="true"]{background:var(--bone);color:var(--obsidian);border-color:var(--bone)}
+.feel button[aria-pressed="true"] small{color:var(--graphite)}
+.finder-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px;color:var(--ash)}
+.finder-foot select{background:transparent;border:0;border-bottom:1px solid var(--ash);color:var(--bone);padding:6px 20px 6px 0;font-size:15px;cursor:pointer}
+.finder-foot select option{color:var(--obsidian)}
+
+/* Experiences */
+.exp-bar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--obsidian)}
+.exp-bar .state{font-size:15px}
+.exp-bar .state b{font-weight:600}
+.exp-bar button.clear{background:none;border:0;cursor:pointer;color:var(--graphite);text-decoration:underline;text-underline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px) clamp(16px,2vw,28px)}
+.card{display:flex;flex-direction:column;background:var(--white)}
+.card .img{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--ink)}
+.card .img svg.sc{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.card:hover .img svg.sc{transform:scale(1.04)}
+.card .img::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.32;mix-blend-mode:overlay;pointer-events:none}
+.card .badge{position:absolute;top:14px;left:14px;z-index:1;background:var(--white);padding:6px 10px}
+.save{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(12,11,10,.5);color:var(--white);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.save[aria-pressed="true"] path{fill:var(--sand);stroke:var(--sand)}
+.card .body{padding:18px 0 0;display:grid;gap:10px}
+.card .where{display:flex;justify-content:space-between;color:var(--graphite)}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2vw,30px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.card .facts{font-size:13.5px;color:#3b3935}
+.tiers{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--obsidian);margin-top:6px}
+.tiers div{padding:12px 0;display:grid;gap:2px}
+.tiers div + div{padding-left:16px;border-left:1px solid var(--mist)}
+.tiers .k{color:var(--graphite)}
+.tiers .p{font-family:var(--serif);font-size:24px;line-height:1}
+.tiers .p small{font-family:var(--sans);font-size:12px;color:var(--graphite);margin-left:4px}
+.card .rate{font-family:var(--mono);font-size:12px;color:#3b3935}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--graphite)}
+
+/* Collections */
+.coll-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;background:rgba(243,242,239,.14);scrollbar-width:thin}
+.coll{scroll-snap-align:start;background:var(--obsidian);padding:28px 24px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background .3s}
+.coll:hover{background:#1b1a18}
+.coll .n{font-family:var(--serif);font-size:72px;line-height:.9}
+.coll .n i{font-size:40px}
+.coll h3{font-family:var(--serif);font-size:30px;line-height:1.05}
+.coll p{color:var(--ash);font-size:14px}
+.coll .c{color:var(--ash)}
+
+/* Standard */
+.standard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
+.standard .big{font-family:var(--serif);font-size:clamp(28px,3vw,42px);line-height:1.15;letter-spacing:-.01em}
+.standard .big em{color:var(--bronze-ink)}
+.crit{list-style:none;margin:0;padding:0;border-top:1px solid var(--obsidian)}
+.crit li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--mist)}
+.crit h4{font-family:var(--serif);font-size:24px;line-height:1.1}
+.crit p{color:#3b3935;font-size:15px}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--mist)}
+.rev{background:var(--white);padding:28px;display:flex;flex-direction:column;gap:18px}
+.rev q{font-family:var(--serif);font-size:24px;line-height:1.25;quotes:"“" "”"}
+.rev .who{margin-top:auto;display:flex;justify-content:space-between;gap:10px;color:var(--graphite)}
+.subs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 14px;justify-content:start;font-family:var(--mono);font-size:11px;color:#3b3935}
+.sample{color:var(--graphite);margin-top:14px}
+
+/* Curators */
+.cur{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.cur h2{font-family:var(--serif);font-size:clamp(40px,5.4vw,78px);line-height:.98;letter-spacing:-.025em}
+.cur h2 em{font-style:italic;color:var(--sand)}
+.cur p.l{color:var(--ash);margin-top:20px;max-width:46ch}
+.faces{display:flex;margin-top:32px}
+.face{width:64px;height:64px;border-radius:50%;background:#2a2825;border:2px solid var(--obsidian);display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--sand);margin-left:-12px}
+.face:first-child{margin-left:0}
+.chat{background:var(--bone);color:var(--obsidian);padding:22px;display:grid;gap:10px;border-radius:4px}
+.chat .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--mist)}
+.msg{max-width:85%;padding:12px 14px;font-size:14px;line-height:1.4;border-radius:14px}
+.msg.them{background:var(--white);border-top-left-radius:2px}
+.msg.me{background:var(--obsidian);color:var(--white);justify-self:end;border-top-right-radius:2px}
+.msg small{display:block;font-family:var(--mono);font-size:10px;opacity:.6;margin-top:6px}
+.cur .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.cur .hours{color:var(--ash)}
+
+/* Journal */
+.journal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.art{display:grid;gap:14px}
+.art .img{aspect-ratio:3/2;position:relative;overflow:hidden;background:var(--ink)}
+.art .img svg{position:absolute;inset:0;width:100%;height:100%}
+.art h3{font-family:var(--serif);font-size:26px;line-height:1.1}
+.art p{color:#3b3935;font-size:14.5px}
+
+/* Shortlist */
+.short{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;border-top:1px solid var(--obsidian);padding-top:clamp(40px,5vw,64px)}
+.short h2{font-family:var(--serif);font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.02em}
+.short h2 em{font-style:italic}
+.short form{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;border:1px solid var(--obsidian);background:var(--white)}
+.short label{display:grid;gap:4px;padding:14px 18px;border-right:1px solid var(--mist)}
+.short label span{color:var(--graphite)}
+.short input,.short select{border:0;padding:0;font-size:16px;background:transparent;outline:none;width:100%;min-width:0}
+.short .ok{grid-column:1/-1;padding:14px 18px;background:#F7EFE3;border-top:1px solid var(--bronze);font-size:14px}
+.short .fine{color:var(--graphite);font-size:13px;margin-top:12px}
+
+/* Footer */
+footer{background:var(--obsidian);color:var(--ash);padding-block:72px 40px}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h4{color:var(--white);font-size:12px;margin-bottom:14px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.foot a:hover{color:var(--white)}
+.foot .tag{font-family:var(--serif);font-size:34px;color:var(--white);line-height:1.05;margin-top:22px}
+.foot .tag em{color:var(--sand)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(243,242,239,.14)}
+
+/* Mobile WhatsApp float */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:none;align-items:center;gap:8px;background:var(--obsidian);color:var(--white);border-radius:999px;padding:14px 18px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font-size:14px;font-weight:500}
+
+/* Draft ribbon */
+.draft{background:var(--sand);color:var(--obsidian);text-align:center;padding:8px 16px}
+
+@media (max-width:1100px){
+  .hdr nav{display:none}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dest,.dest.w{grid-column:span 4;aspect-ratio:4/5}
+  .trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust li:nth-child(3){padding-left:0;border-left:0}
+  .trust li:nth-child(n+3){border-top:1px solid rgba(243,242,239,.14)}
+}
+@media (max-width:820px){
+  .search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .search .fld:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--mist)}
+  .search .btn{grid-column:1/-1}
+  .finder,.standard,.cur,.short{grid-template-columns:minmax(0,1fr)}
+  .reviews,.journal{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot > div:first-child{grid-column:1/-1}
+  .dest,.dest.w{grid-column:span 6;aspect-ratio:4/5}
+  .dest:first-child{grid-column:span 12;aspect-ratio:16/10}
+  .hdr .util .hide-m{display:none}
+  .fab{display:inline-flex}
+}
+@media (max-width:560px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .trust ul{grid-template-columns:minmax(0,1fr)}
+  .trust li,.trust li + li{padding-left:0;border-left:0;border-top:1px solid rgba(243,242,239,.14)}
+  .trust li:first-child{border-top:0}
+  .crit li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .short form{grid-template-columns:minmax(0,1fr)}
+  .short label{border-right:0;border-bottom:1px solid var(--mist)}
+  .hdr .wa-pill{display:none}
+  .search .fld{padding:14px 16px}
+}
+
+/* ================= Motion & media system ================= */
+.media{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.media > svg,.media > video,.media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media > video,.media > img{opacity:0;transition:opacity .8s}
+.media.has-media > video,.media.has-media > img{opacity:1}
+.kb > svg,.kb > img{animation:kenburns 24s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes kenburns{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.5%,-1%,0)}}
+.hero-scene .sun{animation:sun 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes sun{from{opacity:.45;transform:scale(1)}to{opacity:.7;transform:scale(1.04)}}
+.hero-scene .wv line{animation:wv 5s ease-in-out infinite alternate}
+.hero-scene .wv line:nth-child(2){animation-delay:-1.6s}.hero-scene .wv line:nth-child(3){animation-delay:-3.1s}
+@keyframes wv{from{transform:translateX(-18px);opacity:.25}to{transform:translateX(18px);opacity:.6}}
+.hero-scene .boat{animation:bob 4.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{from{transform:translate(0,0) rotate(-1.2deg)}to{transform:translate(26px,4px) rotate(1.2deg)}}
+.hero-scene .palm{animation:sway 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.hero-scene .palm.b{animation-duration:5.5s;animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
+.hero-scene .cloud{animation:drift 60s linear infinite}
+.hero-scene .cloud.b{animation-duration:90s;animation-delay:-40s}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+.hero-scene .bird{animation:fly 26s linear infinite}
+.hero-scene .bird.b{animation-delay:-11s;animation-duration:32s}
+@keyframes fly{from{transform:translate(-120px,0)}50%{transform:translate(800px,-40px)}to{transform:translate(1750px,10px)}}
+.hero .bg{will-change:transform}
+.hero h1{animation:rise 1.2s cubic-bezier(.2,.7,.1,1) both}
+.hero .lede{animation:rise 1.2s .15s cubic-bezier(.2,.7,.1,1) both}
+.hero .search-wrap{animation:rise 1.2s .3s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
+.motion-btn{position:absolute;right:var(--gutter);bottom:18px;z-index:3;background:rgba(12,11,10,.55);backdrop-filter:blur(6px);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.hero-foot{position:relative;z-index:3;display:flex;justify-content:flex-end;padding-bottom:14px}
+.hero-foot .motion-btn{position:static}
+body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}
+.rv{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.pre{transform:translateY(36px)}
+.marquee{overflow:hidden;border-bottom:1px solid rgba(243,242,239,.14);padding-block:22px;white-space:nowrap}
+.marquee .track{display:inline-flex;animation:marq 48s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(40px,6vw,88px);line-height:1;color:var(--bone);padding-right:48px}
+.marquee span i{color:var(--sand);font-size:.45em;vertical-align:.45em;margin-left:48px;font-style:normal}
+@keyframes marq{to{transform:translateX(-50%)}}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.reel figure{margin:0;position:relative;aspect-ratio:9/14;overflow:hidden;background:var(--ink)}
+.reel figcaption{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:grid;gap:6px;color:var(--white)}
+.reel figcaption b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.1}
+.reel figure::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,11,10,0) 50%,rgba(12,11,10,.8));pointer-events:none}
+.reel .time{position:absolute;top:16px;left:18px;z-index:2;color:rgba(255,255,255,.85)}
+.has-video-tag{position:absolute;bottom:12px;right:12px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);background:rgba(12,11,10,.55);padding:4px 8px;border-radius:99px}
+.card .img .media{z-index:0}
+.edit-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--sand);color:var(--obsidian);border:0;border-radius:999px;padding:12px 18px;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+body.edit .edit-toggle{background:var(--bronze)}
+.slot-ov{position:absolute;inset:8px;z-index:6;border:1.5px dashed var(--sand);background:rgba(12,11,10,.55);color:var(--white);display:none;place-items:center;text-align:center;padding:12px;cursor:pointer;font-size:13px;line-height:1.4}
+.slot-ov b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:4px}
+.slot-ov small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-top:6px}
+body.edit .slot-ov{display:grid}
+.slot-ov.drag{background:rgba(176,135,90,.6)}
+.edit-panel{position:fixed;left:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:70;width:min(380px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--white);color:var(--obsidian);border:1px solid var(--obsidian);box-shadow:0 30px 60px -20px rgba(0,0,0,.45);padding:20px;display:grid;gap:12px;font-size:13.5px}
+.edit-panel h4{font-family:var(--serif);font-size:24px;font-weight:400}
+.edit-panel ul{margin:0;padding-left:16px;display:grid;gap:5px}
+.edit-panel .spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:12.5px;margin:0}
+.edit-panel .spec dt{font-family:var(--mono);font-size:10.5px;color:var(--graphite);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.edit-panel .spec dd{margin:0}
+.edit-panel .msg{background:#F7EFE3;padding:10px 12px;border-left:3px solid var(--bronze);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.rv.pre{transform:none}.hero .bg{transform:none!important}}
+@media (max-width:820px){.reel{grid-template-columns:repeat(3,minmax(230px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.reel figure{scroll-snap-align:start}.edit-toggle{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.edit-panel{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="crown">
+    <path d="M0 0 C-11 -9 -23 -7 -29 3 C-21 -3 -11 -3 0 1Z"/><path d="M0 0 C11 -9 23 -7 29 3 C21 -3 11 -3 0 1Z"/>
+    <path d="M0 0 C-7 -13 -17 -17 -24 -15 C-15 -13 -7 -7 0 0Z"/><path d="M0 0 C7 -13 17 -17 24 -15 C15 -13 7 -7 0 0Z"/>
+    <path d="M0 0 C-1 -11 3 -19 8 -21 C4 -15 2 -7 1 0Z"/>
+  </g>
+  <symbol id="sym" viewBox="0 0 120 100"><g fill="currentColor">
+    <path d="M44 80 C46 62 48 46 50 34 L53 34 C51 46 49 62 48 80 Z"/><use href="#crown" transform="translate(51.5 33)"/>
+    <path d="M71 80 C72 70 73 61 74 54 L76 54 C75 61 74 70 73.5 80 Z"/><use href="#crown" transform="translate(75 53.5) scale(.62)"/>
+    <path d="M12 80 C30 97 78 93 104 31 C74 84 34 91 12 80 Z"/>
+    <g transform="translate(106 27) rotate(-52)"><ellipse cx="0" cy="0" rx="8" ry="1.7"/><path d="M1 0 L-3 -8 L-1 -8 L5 0 L-1 8 L-3 8 Z"/><path d="M-6 0 L-8.5 -3.5 L-7.3 -3.5 L-4 0 L-7.3 3.5 L-8.5 3.5 Z"/></g>
+  </g></symbol>
+
+  <!-- Monochrome plates: stand-ins for commissioned B&W photography -->
+  <symbol id="sc-hero" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1600" height="900" fill="#1E1D1B"/>
+    <rect width="1600" height="520" fill="#3A3835"/>
+    <circle cx="1120" cy="420" r="120" fill="#A7A39C" opacity=".55"/>
+    <path d="M820 560 C880 520 940 300 1000 220 C1012 204 1026 204 1036 222 C1070 300 1110 480 1180 560Z" fill="#0C0B0A"/>
+    <path d="M1100 560 C1160 520 1210 380 1250 330 C1258 320 1270 320 1278 332 C1310 390 1350 500 1420 560Z" fill="#161513"/>
+    <rect y="556" width="1600" height="344" fill="#2A2825"/>
+    <g stroke="#E4D6BD" stroke-width="2" opacity=".35"><line x1="1040" y1="600" x2="1200" y2="600"/><line x1="1070" y1="640" x2="1170" y2="640"/><line x1="1095" y1="680" x2="1145" y2="680"/></g>
+    <g fill="#0C0B0A">
+      <path d="M170 900 C180 760 200 640 236 520 L244 522 C212 640 196 760 190 900Z"/>
+      <use href="#crown" transform="translate(240 518) scale(3.2)"/>
+      <path d="M330 900 C334 800 346 720 368 640 L375 642 C356 720 346 800 344 900Z"/>
+      <use href="#crown" transform="translate(371 638) scale(2.2)"/>
+    </g>
+    <path d="M620 700 L700 700 L712 680 L610 680Z" fill="#0C0B0A"/><path d="M660 680 L662 590 L700 676Z" fill="#DCD9D3"/>
+  </symbol>
+  <symbol id="sc-pitons" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#E9E7E3"/><rect width="300" height="200" fill="#DCD9D3"/>
+    <path d="M30 262 C60 240 78 170 98 120 C104 108 112 108 118 122 C132 170 148 230 170 262Z" fill="#0C0B0A"/>
+    <path d="M140 262 C170 240 186 190 202 158 C207 148 214 148 219 160 C232 196 248 240 276 262Z" fill="#2A2825"/>
+    <rect y="258" width="300" height="142" fill="#A7A39C"/>
+    <g stroke="#F3F2EF" stroke-width="1" opacity=".7"><line x1="20" y1="320" x2="90" y2="320"/><line x1="170" y1="352" x2="270" y2="352"/></g>
+  </symbol>
+  <symbol id="sc-negril" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#0C0B0A"/>
+    <g fill="#F3F2EF"><circle cx="42" cy="40" r="1"/><circle cx="90" cy="72" r=".8"/><circle cx="160" cy="30" r="1.3"/><circle cx="260" cy="44" r="1"/><circle cx="120" cy="120" r=".6"/><circle cx="240" cy="150" r=".9"/></g>
+    <circle cx="200" cy="170" r="18" fill="#E4D6BD" opacity=".9"/>
+    <rect y="250" width="300" height="150" fill="#161513"/>
+    <g stroke="#E4D6BD" stroke-width="1" opacity=".45"><line x1="180" y1="266" x2="220" y2="266"/><line x1="186" y1="284" x2="214" y2="284"/></g>
+    <path d="M0 400 L0 236 L40 232 L70 250 L96 262 L110 300 L120 400Z" fill="#2A2825"/>
+  </symbol>
+  <symbol id="sc-arco" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#F3F2EF"/><circle cx="215" cy="150" r="40" fill="#A7A39C"/>
+    <rect y="228" width="300" height="172" fill="#161513"/>
+    <path d="M0 228 L0 90 C20 80 40 96 52 120 C66 130 74 150 84 170 C92 186 100 200 104 228 L90 228 C88 206 80 190 70 188 C58 188 52 204 50 228Z" fill="#0C0B0A"/>
+    <g stroke="#F3F2EF" stroke-width="1.2" opacity=".5"><line x1="170" y1="250" x2="260" y2="250"/><line x1="184" y1="270" x2="246" y2="270"/></g>
+  </symbol>
+  <symbol id="sc-sail" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="#DCD9D3"/><circle cx="290" cy="150" r="34" fill="#F3F2EF"/>
+    <rect y="184" width="400" height="116" fill="#6B6862"/>
+    <path d="M150 196 L170 180 L182 180 L186 196Z" fill="#0C0B0A"/><path d="M172 180 L176 124 L190 178Z" fill="#0C0B0A"/>
+    <g stroke="#F3F2EF" stroke-width="1" opacity=".6"><line x1="60" y1="230" x2="140" y2="230"/><line x1="220" y1="256" x2="340" y2="256"/></g>
+  </symbol>
+  <symbol id="sc-falls" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#2A2825"/>
+    <path d="M0 0 H120 C110 120 118 260 100 400 H0Z" fill="#0C0B0A"/>
+    <path d="M300 0 H180 C194 120 186 260 206 400 H300Z" fill="#161513"/>
+    <path d="M128 60 C132 160 126 260 134 330 L170 330 C176 260 170 160 174 60Z" fill="#DCD9D3"/>
+    <g stroke="#F3F2EF" stroke-width="1" opacity=".5"><line x1="140" y1="80" x2="140" y2="320"/><line x1="152" y1="70" x2="152" y2="325"/><line x1="162" y1="90" x2="162" y2="318"/></g>
+    <ellipse cx="150" cy="340" rx="80" ry="16" fill="#6B6862"/>
+  </symbol>
+  <symbol id="sc-cenote" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#0C0B0A"/>
+    <ellipse cx="150" cy="40" rx="70" ry="26" fill="#DCD9D3"/>
+    <path d="M100 50 L200 50 L250 400 L50 400Z" fill="#F3F2EF" opacity=".12"/>
+    <path d="M120 50 L180 50 L210 400 L90 400Z" fill="#F3F2EF" opacity=".14"/>
+    <rect y="290" width="300" height="110" fill="#2A2825"/>
+    <ellipse cx="150" cy="300" rx="90" ry="8" fill="#A7A39C" opacity=".55"/>
+  </symbol>
+  <symbol id="sc-harbour" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#F3F2EF"/>
+    <path d="M0 250 C60 150 140 120 300 170 V260 H0Z" fill="#6B6862"/>
+    <g fill="#0C0B0A"><rect x="40" y="206" width="16" height="14"/><rect x="66" y="196" width="20" height="16"/><rect x="98" y="186" width="14" height="14"/><rect x="126" y="178" width="22" height="16"/><rect x="164" y="176" width="16" height="14"/><rect x="200" y="180" width="20" height="16"/><rect x="236" y="186" width="16" height="14"/></g>
+    <rect y="256" width="300" height="144" fill="#161513"/>
+    <path d="M120 300 L150 300 L156 290 L114 290Z" fill="#F3F2EF"/><path d="M134 290 L136 250 L152 288Z" fill="#F3F2EF"/>
+  </symbol>
+  <symbol id="sc-palms" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#DCD9D3"/>
+    <rect y="230" width="300" height="60" fill="#6B6862"/>
+    <rect y="290" width="300" height="110" fill="#F3F2EF"/>
+    <g fill="#0C0B0A">
+      <path d="M200 400 C204 320 212 250 232 170 L238 171 C220 250 212 320 210 400Z"/><use href="#crown" transform="translate(235 170) scale(1.6)"/>
+      <path d="M244 400 C246 340 252 290 264 240 L268 241 C258 290 254 340 252 400Z"/><use href="#crown" transform="translate(266 240) scale(1)"/>
+    </g>
+  </symbol>
+  <symbol id="sc-dr" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#A7A39C"/>
+    <circle cx="90" cy="130" r="34" fill="#F3F2EF"/>
+    <rect y="220" width="300" height="180" fill="#2A2825"/>
+    <path d="M0 330 C100 300 200 300 300 320 V400 H0Z" fill="#DCD9D3"/>
+    <g fill="#0C0B0A"><path d="M40 400 C44 330 52 280 72 220 L78 221 C60 280 52 330 50 400Z"/><use href="#crown" transform="translate(75 220) scale(1.4)"/></g>
+  </symbol>
+
+  <!-- UI icons -->
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.4"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="draft mono">Home · design v2 · motion + video-ready · sample content</div>
+
+
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Unik Travel home"><svg aria-hidden="true"><use href="#sym"/></svg><span>UNIK</span></a>
+    <nav aria-label="Main">
+      <a href="#destinations">Destinations</a>
+      <a href="#collections">Collections</a>
+      <a href="#curators">Private &amp; Bespoke</a>
+      <a href="#top" data-cruise>Cruise days</a>
+    </nav>
+    <div class="util">
+      <a class="hide-m" href="#experiences">Saved <span id="saved-count" class="mono">(0)</span></a>
+      <a class="hide-m" href="#top">USD</a>
+      <a class="wa-pill" href="#curators"><span class="wa-dot"></span>Talk to a curator</a>
+    </div>
+  </div>
+</header>
+  <div class="bg media" data-slot="Hero · full-bleed video" aria-hidden="true">
+    <svg class="hero-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1600" height="900" fill="#1E1D1B"/>
+      <rect width="1600" height="560" fill="#3A3835"/>
+      <g class="cloud" fill="#6B6862" opacity=".35"><ellipse cx="200" cy="150" rx="180" ry="26"/><ellipse cx="300" cy="130" rx="120" ry="20"/></g>
+      <g class="cloud b" fill="#6B6862" opacity=".25"><ellipse cx="100" cy="260" rx="220" ry="22"/></g>
+      <circle class="sun" cx="1120" cy="420" r="120" fill="#A7A39C"/>
+      <g class="bird" fill="none" stroke="#0C0B0A" stroke-width="3"><path d="M0 200 q12 -10 24 0 q12 -10 24 0"/></g>
+      <g class="bird b" fill="none" stroke="#0C0B0A" stroke-width="2.4"><path d="M0 250 q9 -8 18 0 q9 -8 18 0"/><path d="M40 236 q8 -7 16 0 q8 -7 16 0"/></g>
+      <path d="M820 560 C880 520 940 300 1000 220 C1012 204 1026 204 1036 222 C1070 300 1110 480 1180 560Z" fill="#0C0B0A"/>
+      <path d="M1100 560 C1160 520 1210 380 1250 330 C1258 320 1270 320 1278 332 C1310 390 1350 500 1420 560Z" fill="#161513"/>
+      <rect y="556" width="1600" height="344" fill="#2A2825"/>
+      <g class="wv" stroke="#E4D6BD" stroke-width="2"><line x1="1040" y1="600" x2="1200" y2="600"/><line x1="1070" y1="640" x2="1170" y2="640"/><line x1="1095" y1="680" x2="1145" y2="680"/></g>
+      <g class="wv" stroke="#A7A39C" stroke-width="1.5"><line x1="300" y1="720" x2="460" y2="720"/><line x1="820" y1="780" x2="1000" y2="780"/><line x1="1300" y1="740" x2="1440" y2="740"/></g>
+      <g class="boat"><path d="M620 700 L700 700 L712 680 L610 680Z" fill="#0C0B0A"/><path d="M660 680 L662 590 L700 676Z" fill="#DCD9D3"/></g>
+      <g class="palm" fill="#0C0B0A"><path d="M170 900 C180 760 200 640 236 520 L244 522 C212 640 196 760 190 900Z"/><use href="#crown" transform="translate(240 518) scale(3.2)"/></g>
+      <g class="palm b" fill="#0C0B0A"><path d="M330 900 C334 800 346 720 368 640 L375 642 C356 720 346 800 344 900Z"/><use href="#crown" transform="translate(371 638) scale(2.2)"/></g>
+    </svg>
+  </div>
+  <div class="wrap inner">
+    <div class="meta mono"><span id="hero-coord">The Pitons · St Lucia · 13.8°N 61.1°W</span><span>9 destinations · private &amp; small-group</span></div>
+    <h1>Beyond <em>the resort.</em></h1>
+    <p class="lede">Private and small-group experiences in the Caribbean, Mexico and Costa Rica. Each one is chosen by people who have done it.</p>
+    <div class="search-wrap">
+      <div class="mode" role="group" aria-label="Search mode">
+        <button type="button" aria-pressed="true" data-mode="stay">I'm staying on the island</button>
+        <button type="button" aria-pressed="false" data-mode="cruise">I'm on a cruise</button>
+      </div>
+      <form class="search" id="search">
+        <label class="fld" for="s-island"><span class="label">Where</span>
+          <select id="s-island">
+            <option value="">All 9 destinations</option>
+            <option>Jamaica</option><option>Dominican Republic</option><option>Cancún</option><option>Los Cabos</option><option>Antigua</option><option>Costa Rica</option><option>Barbados</option><option selected>St Lucia</option><option>Grenada</option>
+          </select></label>
+        <label class="fld" for="s-date"><span class="label" id="s-date-l">When</span><input id="s-date" type="date" value="2026-11-14"></label>
+        <label class="fld" for="s-guests"><span class="label" id="s-guests-l">Guests</span>
+          <select id="s-guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5–8 guests</option><option>9+ guests</option></select></label>
+        <button class="btn btn-dark" type="submit">Discover <span class="arr">→</span></button>
+      </form>
+      <p class="search-note" id="search-note">Tax and pickup are included in every price you see.</p>
+    </div>
+  </div>
+  <div class="wrap hero-foot"><button class="motion-btn" type="button" id="motion">❚❚ Pause motion</button></div>
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span><b>Tax &amp; pickup included</b><span class="s">The price you see is the price you pay. Gratuity is up to you.</span></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Clear cancellation</b><span class="s">Each experience shows its exact free-cancellation window before you book.</span></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Resort &amp; port pickup</b><span class="s">Tell us where you're staying or docking, and we'll match the timing.</span></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Real people on WhatsApp</b><span class="s">Curators on each island, 7am–10pm local time.</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="sec" id="destinations">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eb mono">Destinations</span><h2>Nine places. <em>Each one, closely.</em></h2></div>
+      <p>We work in only nine destinations, so we can know each one closely: the captains, the cooks, and the quietest hour at the waterfall.</p>
+    </div>
+    <div class="dest-grid" id="dest-grid"></div>
+  </div>
+</section>
+
+
+<!-- REEL: made for video -->
+<section class="sec dark" id="reel" style="padding-top:0">
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Jamaica<i>✦</i></span><span>Dominican Republic<i>✦</i></span><span>Cancún<i>✦</i></span><span>Los Cabos<i>✦</i></span><span>Antigua<i>✦</i></span><span>Costa Rica<i>✦</i></span><span>Barbados<i>✦</i></span><span>St Lucia<i>✦</i></span><span>Grenada<i>✦</i></span>
+    <span>Jamaica<i>✦</i></span><span>Dominican Republic<i>✦</i></span><span>Cancún<i>✦</i></span><span>Los Cabos<i>✦</i></span><span>Antigua<i>✦</i></span><span>Costa Rica<i>✦</i></span><span>Barbados<i>✦</i></span><span>St Lucia<i>✦</i></span><span>Grenada<i>✦</i></span>
+  </div></div>
+  <div class="wrap" style="padding-top:clamp(56px,7vw,96px)">
+    <div class="head rv">
+      <div><span class="eb mono">A day beyond the resort</span><h2>Ten hours, <em>three moments.</em></h2></div>
+      <p>Filmed vertically, so the same clips work here, in Instagram Reels and in TikTok. One shoot covers the website and social media.</p>
+    </div>
+    <div class="reel">
+      <figure class="rv"><div class="media kb" data-slot="Reel 1 · vertical 9:16"><svg aria-hidden="true"><use href="#sc-palms"/></svg></div><span class="time mono">07:10</span><figcaption><span class="mono">St Lucia · the resort jetty</span><b>Your captain is waiting at the jetty.</b></figcaption></figure>
+      <figure class="rv"><div class="media kb" data-slot="Reel 2 · vertical 9:16"><svg aria-hidden="true"><use href="#sc-pitons"/></svg></div><span class="time mono">09:30</span><figcaption><span class="mono">Anchored under Petit Piton</span><b>A quiet bay, and time to swim.</b></figcaption></figure>
+      <figure class="rv"><div class="media kb" data-slot="Reel 3 · vertical 9:16"><svg aria-hidden="true"><use href="#sc-negril"/></svg></div><span class="time mono">17:40</span><figcaption><span class="mono">Last light</span><b>Back before dinner, still talking about it.</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FEELING FINDER + EXPERIENCES -->
+<section class="sec dark" id="finder">
+  <div class="wrap">
+    <div class="finder">
+      <div><span class="mono" style="color:var(--ash);display:block;margin-bottom:14px">Find by feeling</span><h2>How do you want <em>to feel?</em></h2></div>
+      <div>
+        <div class="feel" role="group" aria-label="Feeling">
+          <button type="button" aria-pressed="false" data-feel="free"><b>Free</b><small>Open water, no schedule</small></button>
+          <button type="button" aria-pressed="false" data-feel="pampered"><b>Pampered</b><small>Champagne, shade, nothing to do</small></button>
+          <button type="button" aria-pressed="false" data-feel="curious"><b>Curious</b><small>Makers, history, flavor</small></button>
+          <button type="button" aria-pressed="false" data-feel="wild"><b>Wild</b><small>Rainforest, reef, altitude</small></button>
+        </div>
+        <div class="finder-foot"><span>Travelling in</span>
+          <label class="sr" for="f-month">Month</label>
+          <select id="f-month"><option>Any month</option><option>October</option><option selected>November</option><option>December</option><option>January</option><option>February</option><option>March</option></select>
+          <a class="link" href="#experiences" style="color:var(--bone)">See matches ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experiences" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="exp-bar">
+      <p class="state" id="exp-state"></p>
+      <button class="clear" type="button" id="clear" hidden>Clear filters</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div style="display:flex;justify-content:center;margin-top:48px"><a class="btn btn-dark" href="#destinations">Browse all destinations <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="sec dark" id="collections">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eb mono">Collections</span><h2>Numbered like editions. <em>Chosen like them too.</em></h2></div>
+      <p>Six curated collections across all nine destinations. Each one is a point of view, not a category.</p>
+    </div>
+    <div class="coll-scroll">
+      <a class="coll rv" href="#experiences" data-feelto="free"><span class="n"><i>N°</i>01</span><div><h3>On the water</h3><p>Catamarans, classic yachts and coves you can only reach by boat.</p></div><span class="c mono">Across 9 destinations</span></a>
+      <a class="coll rv" href="#experiences" data-feelto="pampered"><span class="n"><i>N°</i>02</span><div><h3>Private access</h3><p>Estates, kitchens and workshops that don't take walk-ins.</p></div><span class="c mono">Private only</span></a>
+      <a class="coll rv" href="#experiences" data-feelto="free"><span class="n"><i>N°</i>03</span><div><h3>Golden hour</h3><p>Built around the last light of the day.</p></div><span class="c mono">Late afternoon</span></a>
+      <a class="coll rv" href="#experiences" data-feelto="curious"><span class="n"><i>N°</i>04</span><div><h3>Rum &amp; table</h3><p>Distillers, cocoa farmers and cooks who work with fire.</p></div><span class="c mono">For food lovers</span></a>
+      <a class="coll rv" href="#experiences" data-feelto="wild"><span class="n"><i>N°</i>05</span><div><h3>Rainforest</h3><p>Waterfalls and canopies with naturalists, before the crowds.</p></div><span class="c mono">Early starts</span></a>
+      <a class="coll rv" href="#experiences" data-feelto="pampered"><span class="n"><i>N°</i>06</span><div><h3>Honeymoon</h3><p>Just the two of you, and whoever brings the champagne.</p></div><span class="c mono">For two</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARD -->
+<section class="sec bone" id="standard">
+  <div class="wrap standard">
+    <div><span class="mono" style="color:var(--graphite);display:block;margin-bottom:14px">The Unik Standard</span><p class="big">Many operators apply. <em>Only the ones who meet every standard are listed.</em> Here is what every experience must have before it goes live.</p><p style="margin-top:28px"><a class="link" href="#standard">Read the full standard</a></p></div>
+    <ul class="crit">
+      <li><h4>Licensed &amp; insured</h4><p>Every operator holds a valid local licence and insurance, which we check every year.</p></li>
+      <li><h4>A named host</h4><p>You'll know who is guiding you, and their experience, before you book.</p></li>
+      <li><h4>Small by design</h4><p>A group-size limit is set for every experience. Private means only your group.</p></li>
+      <li><h4>Honest price</h4><p>Tax and pickup are included in the price, with no fees added at the end.</p></li>
+      <li><h4>Written policies</h4><p>Cancellation and weather policies are agreed in writing and shown on every page.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eb mono">Verified guests only</span><h2>In their <em>own words.</em></h2></div>
+      <p>Only guests who booked and took the experience can leave a review. Each one scores privacy, host, setting and value.</p>
+    </div>
+    <div class="reviews">
+      <figure class="rev rv" style="margin:0"><q>The captain knew exactly where to anchor so we had the bay under Petit Piton to ourselves for an hour.</q><div class="subs"><span>Privacy 5</span><span>Host 5</span><span>Setting 5</span><span>Value 4</span></div><figcaption class="who mono"><span>Guest · Private catamaran</span><span>St Lucia</span></figcaption></figure>
+      <figure class="rev rv" style="margin:0"><q>Pickup was at our resort lobby at 7:10, exactly as the WhatsApp message said. Back on the ship with two hours to spare.</q><div class="subs"><span>Privacy 4</span><span>Host 5</span><span>Setting 5</span><span>Value 5</span></div><figcaption class="who mono"><span>Guest · Cruise day</span><span>Antigua</span></figcaption></figure>
+      <figure class="rev rv" style="margin:0"><q>We watched the cocoa go from pod to bar, then ate lunch on the grower's porch. Not a tour, a visit.</q><div class="subs"><span>Privacy 5</span><span>Host 5</span><span>Setting 4</span><span>Value 5</span></div><figcaption class="who mono"><span>Guest · Chocolate &amp; rum</span><span>Grenada</span></figcaption></figure>
+    </div>
+    <p class="sample mono">Sample reviews for layout only. Replace them with real verified reviews before launch.</p>
+  </div>
+</section>
+
+<!-- CURATORS -->
+<section class="sec dark" id="curators">
+  <div class="wrap cur">
+    <div>
+      <span class="mono" style="color:var(--ash);display:block;margin-bottom:14px">Private &amp; Bespoke</span>
+      <h2>Not sure yet? <em>Ask someone who's been.</em></h2>
+      <p class="l">Our curators live on or near the islands. Tell them your dates, where you're staying and who's coming, and they'll put together a short plan. You can book it in one step, or not at all.</p>
+      <div class="faces" aria-hidden="true"><span class="face">M</span><span class="face">D</span><span class="face">A</span><span class="face">R</span></div>
+      <div class="cta"><a class="btn btn-light" href="#curators">Message on WhatsApp <span class="arr">→</span></a><a class="btn btn-line" href="#curators" style="color:var(--bone)">Request a bespoke plan</a></div>
+      <p class="hours mono" style="margin-top:16px">Every day · 7am–10pm local time</p>
+    </div>
+    <div class="chat" aria-label="Example conversation">
+      <div class="top"><b style="font-weight:600">Unik · St Lucia curator</b><span class="mono" style="color:var(--graphite)">Example</span></div>
+      <div class="msg me">Hi! We're at Sugar Beach 12–17 Nov, honeymoon. Something private, not too early?<small>09:12</small></div>
+      <div class="msg them">Congratulations! For you I'd suggest the private catamaran under the Pitons on the 14th, leaving at 14:00 so you're on the water for golden hour.<small>09:15</small></div>
+      <div class="msg them">Pickup is from the resort's own jetty. Want me to hold the date?<small>09:15</small></div>
+      <div class="msg me">Yes please 🙌<small>09:16</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL + SHORTLIST -->
+<section class="sec bone" id="journal">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eb mono">Journal</span><h2>Read before <em>you land.</em></h2></div>
+      <a class="link" href="#journal">All guides</a>
+    </div>
+    <div class="journal">
+      <a class="art rv" href="#journal"><div class="img"><svg aria-hidden="true"><use href="#sc-pitons"/></svg></div><span class="mono" style="color:var(--graphite)">St Lucia · 6 min read</span><h3>Three days in St Lucia, beyond the resort</h3><p>What to book first, what to leave open, and the hour when the Pitons are yours.</p></a>
+      <a class="art rv" href="#journal"><div class="img"><svg aria-hidden="true"><use href="#sc-harbour"/></svg></div><span class="mono" style="color:var(--graphite)">Cruise guide · 5 min read</span><h3>One port day, done properly</h3><p>How to plan around your ship's schedule in Castries, St John's and St George's.</p></a>
+      <a class="art rv" href="#journal"><div class="img"><svg aria-hidden="true"><use href="#sc-cenote"/></svg></div><span class="mono" style="color:var(--graphite)">Cancún · 7 min read</span><h3>The cenotes before 9am</h3><p>Why the first hour matters, and which cenotes stay quiet all day.</p></a>
+    </div>
+
+    <div class="short" style="margin-top:clamp(64px,8vw,112px)">
+      <div><h2>Get the <em>shortlist.</em></h2><p style="margin-top:14px;color:#3b3935;max-width:44ch">Our five favourite experiences for your destination and month, sent in one email. No newsletter unless you ask for one.</p></div>
+      <div>
+        <form id="shortlist">
+          <label for="sl-island"><span class="label">Destination</span><select id="sl-island"><option>St Lucia</option><option>Jamaica</option><option>Dominican Republic</option><option>Cancún</option><option>Los Cabos</option><option>Antigua</option><option>Costa Rica</option><option>Barbados</option><option>Grenada</option></select></label>
+          <label for="sl-email"><span class="label">Email</span><input id="sl-email" type="email" placeholder="you@email.com" required></label>
+          <button class="btn btn-dark" type="submit">Send it</button>
+        </form>
+        <p class="fine">We'll only use your email to send this shortlist and replies to your questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top" style="color:var(--white)"><svg aria-hidden="true" style="width:44px;height:38px;color:var(--sand)"><use href="#sym"/></svg><span>UNIK</span></a><p class="tag">Beyond <em>the resort.</em></p></div>
+      <div><h4 class="label">Destinations</h4><ul><li><a href="#destinations">Jamaica</a></li><li><a href="#destinations">Dominican Republic</a></li><li><a href="#destinations">Cancún</a></li><li><a href="#destinations">Los Cabos</a></li><li><a href="#destinations">Antigua</a></li><li><a href="#destinations">Costa Rica</a></li><li><a href="#destinations">Barbados</a></li><li><a href="#destinations">St Lucia</a></li><li><a href="#destinations">Grenada</a></li></ul></div>
+      <div><h4 class="label">Unik</h4><ul><li><a href="#standard">The Unik Standard</a></li><li><a href="#curators">Our curators</a></li><li><a href="#collections">Collections</a></li><li><a href="#journal">Journal</a></li><li><a href="#top">Gift an experience</a></li><li><a href="#top">Partner with us</a></li></ul></div>
+      <div><h4 class="label">Help</h4><ul><li><a href="#top">Cancellation &amp; weather</a></li><li><a href="#top">Cruise guests</a></li><li><a href="#top">My trips</a></li><li><a href="#top">Contact</a></li></ul></div>
+    </div>
+    <div class="legal mono"><span>© 2026 Unik Travel</span><span>USD · English</span></div>
+  </div>
+</footer>
+
+
+<button class="edit-toggle" type="button" id="edit-toggle" aria-expanded="false">✎ Media slots</button>
+<div class="edit-panel" id="edit-panel" hidden>
+  <h4>Every image here can be a video</h4>
+  <p>Click any dashed area, or drag a file onto it, to preview your own <b>MP4, WebM, GIF or image</b> in that spot. Previews stay in this browser and disappear when you reload.</p>
+  <dl class="spec">
+    <dt>Hero</dt><dd>MP4 (H.264) + WebM · 1920×1080 · 8–15 s seamless loop · no sound · under 4 MB · a still image (poster) shown while it loads</dd>
+    <dt>Mobile hero</dt><dd>A separate 720×1280 vertical cut, under 2 MB</dd>
+    <dt>Reels</dt><dd>9:16 vertical · 6–10 s · the same files as Instagram / TikTok</dd>
+    <dt>Tiles, cards</dt><dd>4–6 s preview that plays on hover (desktop) and stays still on phones</dd>
+    <dt>GIFs</dt><dd>Supported, but an MP4 of the same clip is usually 5–10× smaller. Convert GIFs to MP4 for the live site.</dd>
+  </dl>
+  <ul>
+    <li>Videos always play muted and loop, and only play while they're on screen.</li>
+    <li>On "data saver" connections and for visitors who prefer reduced motion, only the still image loads.</li>
+    <li>A "Pause motion" button on the hero stops everything.</li>
+  </ul>
+  <p class="msg" id="edit-msg" hidden></p>
+</div>
+<input type="file" id="slot-file" accept="video/mp4,video/webm,video/quicktime,image/gif,image/*" hidden>
+<a class="fab" href="#curators"><span class="wa-dot"></span>Curator</a>
+
+<script>
+(function(){
+  var DEST=[
+    {n:'St Lucia',co:'13.8°N 61.1°W',sc:'pitons',from:220,dim:1,w:1},
+    {n:'Jamaica',co:'18.3°N 78.3°W',sc:'negril',from:180},
+    {n:'Los Cabos',co:'22.9°N 109.9°W',sc:'arco',from:160,dim:1},
+    {n:'Costa Rica',co:'10.5°N 84.7°W',sc:'falls',from:190},
+    {n:'Cancún',co:'20.6°N 87.1°W',sc:'cenote',from:170},
+    {n:'Barbados',co:'13.2°N 59.6°W',sc:'sail',from:175,dim:1},
+    {n:'Antigua',co:'17.0°N 61.8°W',sc:'palms',from:165,dim:1},
+    {n:'Grenada',co:'12.0°N 61.7°W',sc:'harbour',from:150,dim:1,w:1},
+    {n:'Dominican Republic',co:'18.6°N 68.4°W',sc:'dr',from:160,w:1}
+  ];
+  var EXP=[
+    {id:1,isl:'St Lucia',area:'Soufrière',t:'Private catamaran beneath the Pitons',sc:'pitons',f:'4 hours · Resort pickup · Snorkel stop',sm:220,pr:390,r:'4.96',rc:318,feel:['free','pampered'],b:'N° 03 · Golden hour'},
+    {id:2,isl:'Jamaica',area:'Negril',t:'The West End cliffs at last light, by private boat',sc:'negril',f:'3 hours · Resort pickup · Open bar',sm:180,pr:340,r:'4.93',rc:204,feel:['free','pampered'],b:'N° 03 · Golden hour'},
+    {id:3,isl:'Los Cabos',area:'Cabo San Lucas',t:'El Arco and the Sea of Cortez at first light',sc:'arco',f:'3 hours · Marina meeting point · Breakfast',sm:160,pr:310,r:'4.91',rc:142,feel:['free','wild'],b:'N° 01 · On the water'},
+    {id:4,isl:'Costa Rica',area:'Arenal',t:'Hidden waterfalls with a naturalist',sc:'falls',f:'6 hours · Lodge pickup · Lunch',sm:190,pr:360,r:'4.97',rc:96,feel:['wild','curious'],b:'N° 05 · Rainforest'},
+    {id:5,isl:'Cancún',area:'Riviera Maya',t:'A private cenote swim before the crowds',sc:'cenote',f:'5 hours · Hotel pickup · Breakfast',sm:170,pr:330,r:'4.94',rc:188,feel:['wild','curious'],b:'N° 05 · Rainforest'},
+    {id:6,isl:'Grenada',area:'St George’s',t:'Chocolate and rum with the people who make them',sc:'harbour',f:'5 hours · Hotel or port pickup · Tasting',sm:150,pr:280,r:'4.98',rc:77,feel:['curious','pampered'],b:'N° 04 · Rum & table'},
+    {id:7,isl:'Barbados',area:'West coast',t:'Sunset sail along the Platinum Coast',sc:'sail',f:'3 hours · Hotel pickup · Dinner on board',sm:175,pr:320,r:'4.92',rc:251,feel:['free','pampered'],b:'N° 03 · Golden hour'},
+    {id:8,isl:'Antigua',area:'English Harbour',t:'Three beaches no road reaches',sc:'palms',f:'5 hours · Hotel or port pickup · Lunch',sm:165,pr:300,r:'4.95',rc:133,feel:['free','wild'],b:'N° 01 · On the water'},
+    {id:9,isl:'Dominican Republic',area:'Samaná',t:'Whales, waterfall and a beach lunch',sc:'dr',f:'8 hours · Hotel pickup · Lunch',sm:185,pr:350,r:'4.90',rc:119,feel:['wild','curious'],b:'N° 05 · Rainforest'}
+  ];
+  var FEEL={free:'Free',pampered:'Pampered',curious:'Curious',wild:'Wild'};
+  var state={isl:'',feel:''};
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem('unik-saved')||'{}')||{}}catch(e){saved={}}
+
+  function money(n){return 'US$ '+n}
+  function sc(id){return '<svg class="sc" aria-hidden="true"><use href="#sc-'+id+'"/></svg>'}
+
+  // Destinations
+  var dg=document.getElementById('dest-grid');
+  dg.innerHTML=DEST.map(function(d){
+    return '<a href="#experiences" class="dest rv'+(d.w?' w':'')+(d.dim?' dim':'')+'" data-isl="'+d.n+'"><span class="media kb" data-slot="Destination · '+d.n+'" data-hover="1">'+sc(d.sc)+'</span>'+
+      '<span class="co mono">'+d.co+'</span><span class="t"><span class="nm">'+d.n+'</span><span class="row mono"><span>From '+money(d.from)+'</span><span>Explore →</span></span></span></a>';
+  }).join('');
+  dg.addEventListener('click',function(e){var a=e.target.closest('[data-isl]');if(!a)return;state.isl=a.dataset.isl;render()});
+
+  // Cards
+  var cards=document.getElementById('cards'),st=document.getElementById('exp-state'),clr=document.getElementById('clear');
+  function render(){
+    var list=EXP.filter(function(e){return (!state.isl||e.isl===state.isl)&&(!state.feel||e.feel.indexOf(state.feel)>-1)});
+    var parts=[];
+    if(state.feel)parts.push('feeling <b>'+FEEL[state.feel]+'</b>');
+    if(state.isl)parts.push('in <b>'+state.isl+'</b>');
+    st.innerHTML=parts.length?(list.length+' experience'+(list.length===1?'':'s')+' '+parts.join(' ')):'<b>Featured this season</b> · chosen by our curators';
+    clr.hidden=!parts.length;
+    cards.innerHTML=list.length?list.map(function(e){
+      var on=!!saved[e.id];
+      return '<article class="card rv"><div class="img"><span class="media" data-slot="Experience · '+e.t.replace(/'/g,'&#39;')+'" data-hover="1">'+sc(e.sc)+'</span>'+'<span class="badge mono">'+e.b.replace('&','&amp;')+'</span>'+
+        '<button class="save" type="button" data-id="'+e.id+'" aria-pressed="'+on+'" aria-label="Save '+e.t+'"><svg width="16" height="16"><use href="#i-save"/></svg></button></div>'+
+        '<div class="body"><div class="where mono"><span>'+e.area+', '+e.isl+'</span><span>'+e.r+' ('+e.rc+')</span></div>'+
+        '<h3><a href="#experiences">'+e.t+'</a></h3><p class="facts">'+e.f+'</p>'+
+        '<div class="tiers"><div><span class="k mono">Small group</span><span class="p">'+money(e.sm)+'<small>/ guest</small></span></div><div><span class="k mono">Private</span><span class="p">'+money(e.pr)+'<small>/ guest</small></span></div></div></div></article>';
+    }).join(''):'<p class="empty">Nothing matches that combination yet. <button class="clear" type="button" onclick="document.getElementById(\'clear\').click()" style="background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit">Clear filters</button> or ask a curator.</p>';
+    document.getElementById('saved-count').textContent='('+Object.keys(saved).length+')';
+    [].forEach.call(document.querySelectorAll('.feel button'),function(b){b.setAttribute('aria-pressed',b.dataset.feel===state.feel?'true':'false')});
+  }
+  cards.addEventListener('click',function(e){
+    var b=e.target.closest('.save');if(!b)return;e.preventDefault();
+    var id=b.dataset.id;if(saved[id])delete saved[id];else saved[id]=1;
+    try{localStorage.setItem('unik-saved',JSON.stringify(saved))}catch(err){}
+    b.setAttribute('aria-pressed',saved[id]?'true':'false');
+    document.getElementById('saved-count').textContent='('+Object.keys(saved).length+')';
+  });
+  clr.addEventListener('click',function(){state.isl='';state.feel='';render()});
+
+  // Feelings
+  [].forEach.call(document.querySelectorAll('.feel button'),function(b){
+    b.addEventListener('click',function(){state.feel=state.feel===b.dataset.feel?'':b.dataset.feel;render()});
+  });
+  [].forEach.call(document.querySelectorAll('[data-feelto]'),function(a){
+    a.addEventListener('click',function(){state.feel=a.dataset.feelto;state.isl='';render()});
+  });
+
+  // Search + cruise mode
+  var isl=document.getElementById('s-island'),coord=document.getElementById('hero-coord'),note=document.getElementById('search-note');
+  var dl=document.getElementById('s-date-l'),gl=document.getElementById('s-guests-l'),gs=document.getElementById('s-guests');
+  var guestsHTML=gs.innerHTML;
+  isl.addEventListener('change',function(){
+    var d=DEST.filter(function(x){return x.n===isl.value})[0];
+    coord.textContent=d?(d.n+' · '+d.co):'Nine destinations · Caribbean, Mexico & Costa Rica';
+  });
+  function setMode(m){
+    [].forEach.call(document.querySelectorAll('.mode button'),function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false')});
+    if(m==='cruise'){
+      dl.textContent='Port day';gl.textContent='Ship';
+      gs.innerHTML='<option>Celebrity Beyond</option><option>Norwegian Epic</option><option>Royal Caribbean · Icon of the Seas</option><option>Other ship</option>';
+      note.textContent='We only show experiences that fit your ship’s time in port.';
+    }else{
+      dl.textContent='When';gl.textContent='Guests';gs.innerHTML=guestsHTML;
+      note.textContent='Tax and pickup are included in every price you see.';
+    }
+  }
+  [].forEach.call(document.querySelectorAll('.mode button'),function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+  document.querySelector('[data-cruise]').addEventListener('click',function(){setMode('cruise')});
+  document.getElementById('search').addEventListener('submit',function(e){
+    e.preventDefault();state.isl=isl.value;render();
+    document.getElementById('experiences').scrollIntoView({behavior:'smooth'});
+  });
+
+  // Shortlist
+  document.getElementById('shortlist').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    if(f.querySelector('.ok'))return;
+    var p=document.createElement('p');p.className='ok';
+    p.textContent='Done (demo): the '+document.getElementById('sl-island').value+' shortlist would be sent to '+document.getElementById('sl-email').value+'.';
+    f.appendChild(p);
+  });
+
+  render();
+})();
+
+/* ================= Motion & media ================= */
+(function(){
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var saveData=!!(navigator.connection&&navigator.connection.saveData);
+  var still=false;
+  function msg(t){var m=document.getElementById('edit-msg');m.textContent=t;m.hidden=false}
+
+  // play only while on screen
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!still)v.play().catch(function(){});else v.pause()})},{threshold:.2}):{observe:function(){}};
+
+  /* Set any slot to a video, GIF or image. On the live site: data-video / data-img on the .media element. */
+  function set(slot,src,kind,force){
+    [].forEach.call(slot.querySelectorAll('video,img.m'),function(n){n.remove()});
+    slot.classList.remove('has-media');
+    var tag=slot.parentNode.querySelector('.has-video-tag');if(tag)tag.remove();
+    if(!src)return;
+    var el;
+    if(kind==='video'){
+      if((saveData||reduce)&&!force)return; // keep the still fallback
+      el=document.createElement('video');
+      el.muted=true;el.loop=true;el.playsInline=true;el.setAttribute('playsinline','');el.setAttribute('muted','');el.preload='metadata';
+      el.src=src;
+      el.addEventListener('loadeddata',function(){slot.classList.add('has-media');if(!slot.dataset.hover&&!still)el.play().catch(function(){})});
+      el.addEventListener('error',function(){msg('This preview could not play that file here. Try an MP4 (H.264); it will play on the live site.')});
+      if(slot.dataset.hover){var t=document.createElement('span');t.className='has-video-tag';t.textContent='▶ Hover to play';slot.parentNode.appendChild(t)}
+      else io.observe(el);
+    }else{
+      el=document.createElement('img');el.className='m';el.alt='';el.src=src;
+      el.addEventListener('load',function(){slot.classList.add('has-media')});
+    }
+    var ov=slot.querySelector('.slot-ov');
+    slot.insertBefore(el,ov||null);
+  }
+
+  // hover-to-play on tiles and cards
+  document.addEventListener('pointerover',function(e){var h=e.target.closest&&e.target.closest('.dest,.card');if(!h)return;var v=h.querySelector('.media[data-hover] video');if(v&&!still)v.play().catch(function(){})});
+  document.addEventListener('pointerout',function(e){var h=e.target.closest&&e.target.closest('.dest,.card');if(!h||h.contains(e.relatedTarget))return;var v=h.querySelector('.media[data-hover] video');if(v){v.pause();v.currentTime=0}});
+
+  function scan(){[].forEach.call(document.querySelectorAll('.media'),function(m){
+    if(m.dataset.bound)return;m.dataset.bound='1';
+    var src=m.dataset.video||m.dataset.img;
+    if(src)set(m,src,m.dataset.video?'video':'image');
+    var ov=document.createElement('span');ov.className='slot-ov';
+    ov.innerHTML='<span><b></b>Click or drop a video, GIF or image<small>Preview only</small></span>';
+    ov.querySelector('b').textContent=m.dataset.slot||'Media slot';
+    m.appendChild(ov);
+  })}
+  window.UnikMedia={set:function(sel,src,kind){var m=document.querySelector(sel);if(m)set(m,src,kind||'video')},scan:scan};
+
+  /* Editor */
+  var btn=document.getElementById('edit-toggle'),panel=document.getElementById('edit-panel'),file=document.getElementById('slot-file'),target=null;
+  btn.addEventListener('click',function(){var on=!document.body.classList.contains('edit');document.body.classList.toggle('edit',on);panel.hidden=!on;btn.setAttribute('aria-expanded',String(on));btn.textContent=on?'✓ Done':'✎ Media slots';scan()});
+  function use(f,slot){
+    if(!f||!slot)return;
+    var kind=/^video\//.test(f.type)?'video':(/^image\//.test(f.type)?'image':'');
+    if(!kind){msg('That file type isn’t supported. Use MP4, WebM, GIF, JPG or PNG.');return}
+    if(f.size>25e6)msg('Heads up: this file is '+(f.size/1e6).toFixed(1)+' MB. On the live site, keep the hero under 4 MB.');
+    set(slot,URL.createObjectURL(f),kind,true);
+  }
+  document.addEventListener('click',function(e){var ov=e.target.closest&&e.target.closest('.slot-ov');if(!ov)return;e.preventDefault();e.stopPropagation();target=ov.parentNode;file.value='';file.click()},true);
+  file.addEventListener('change',function(){use(file.files[0],target)});
+  document.addEventListener('dragover',function(e){var ov=e.target.closest&&e.target.closest('.slot-ov');if(!ov)return;e.preventDefault();ov.classList.add('drag')});
+  document.addEventListener('dragleave',function(e){var ov=e.target.closest&&e.target.closest('.slot-ov');if(ov)ov.classList.remove('drag')});
+  document.addEventListener('drop',function(e){var ov=e.target.closest&&e.target.closest('.slot-ov');if(!ov)return;e.preventDefault();ov.classList.remove('drag');use(e.dataTransfer.files[0],ov.parentNode)});
+
+  /* Pause motion (accessibility: anything that moves can be stopped) */
+  var mb=document.getElementById('motion');
+  function setStill(v){still=v;document.body.classList.toggle('still',v);mb.textContent=v?'▶ Play motion':'❚❚ Pause motion';
+    [].forEach.call(document.querySelectorAll('.media video'),function(x){if(v)x.pause();else if(!x.parentNode.dataset.hover)x.play().catch(function(){})})}
+  mb.addEventListener('click',function(){setStill(!still)});
+  if(reduce)setStill(true);
+
+  /* Hero parallax */
+  var bg=document.querySelector('.hero .bg'),ticking=false;
+  if(!reduce&&bg)window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var y=window.scrollY;if(y<1400)bg.style.transform='translate3d(0,'+(y*.25).toFixed(1)+'px,0) scale(1.04)';ticking=false})},{passive:true});
+
+  /* Scroll reveal: only nudges blocks below the fold upward; nothing is ever hidden */
+  var ro=(!reduce&&'IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'}):null;
+  function reveal(){
+    if(!ro)return;
+    [].forEach.call(document.querySelectorAll('.rv:not([data-rv])'),function(el){el.dataset.rv='1';if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');ro.observe(el)}});
+  }
+  var mo=new MutationObserver(function(){scan();reveal()});
+  mo.observe(document.getElementById('cards'),{childList:true});
+  scan();reveal();
+})();
+</script>
