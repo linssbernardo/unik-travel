@@ -7,6 +7,7 @@
 | `index.html` | Start page linking everything |
 | `unik-home.html` | Home page design (motion + video-ready media slots) |
 | `unik-search.html` | Working search prototype (resorts, cruise port-day fit, filters) |
+| `unik-tour.html` | Experience (tour detail) page: gallery, host, itinerary, all-in price, cruise-timed slots, booking panel |
 | `unik-architecture.html` | Platform blueprint: benchmark, sitemap, journey, flows, wireframes, metrics |
 | `unik-identity.html` | Brand identity: logo, color, type, graphic language |
 | `logo-original.jpg` | Original logo |
